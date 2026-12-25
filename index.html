@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js" defer></script>
+  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -19,18 +20,20 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#accueil" aria-label="M'yam, accueil">
-        <img class="brand-logo" src="assets/logo%20officiel%20.jpeg" alt="Logo M'yam" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
-        <span class="brand-fallback" hidden>M'yam<span class="brand-dot">.</span></span>
+        <img class="brand-logo" src="assets/logo%20officiel%20.jpeg" alt="Symbole M'yam">
+        <span class="brand-lockup"><strong>M'YAM</strong><small>Les saveurs du Cameroun</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="navigation" aria-label="Navigation principale">
-        <a class="nav-link active" href="#accueil">Accueil</a>
-        <a class="nav-link" href="#fonctionnalites">Fonctionnalités</a>
-        <a class="nav-link" href="#comment-ca-marche">Comment ça marche</a>
-        <a class="nav-link" href="#a-propos">À propos</a>
-        <a class="nav-link" href="#enquete">Enquête</a>
+        <a class="nav-link active" href="index.html" aria-current="page">Accueil</a>
+        <a class="nav-link" href="fonctionnalites.html">Fonctionnalités</a>
+        <a class="nav-link" href="comment-ca-marche.html">Comment ça marche</a>
+        <a class="nav-link" href="a-propos.html">À propos</a>
+        <a class="nav-link" href="enquete.html">Enquête</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Passer en anglais" lang="en">EN</button>
         <a class="button button-small whatsapp-link is-unavailable" role="button" tabindex="0" aria-disabled="true" data-whatsapp>Chaîne bientôt disponible</a>
       </nav>
     </div>
@@ -142,16 +145,13 @@
           <fieldset class="choice-group"><legend>Serais-tu prêt·e à tester l'application ?</legend><label class="radio-option"><input type="radio" name="ready_to_test" value="oui" required><span>Oui</span></label><label class="radio-option"><input type="radio" name="ready_to_test" value="non"><span>Non</span></label></fieldset>
           <div class="honeypot" aria-hidden="true"><label for="website">Ne pas remplir ce champ</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <label class="consent-option"><input id="consent" name="consent" type="checkbox" required><span>J'accepte que mes réponses soient utilisées pour m'informer du lancement de M'yam et comprendre mes besoins. Je peux demander leur suppression. <span class="required">*</span></span></label>
-          <button class="button form-submit" type="submit">Envoyer mes réponses <span aria-hidden="true">→</span></button>
+          <button class="button form-submit" type="submit"><span class="button-label">Envoyer mes réponses</span> <span aria-hidden="true">→</span></button>
           <p class="form-footnote">Tes réponses restent privées et ne sont jamais affichées publiquement.</p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-main"><div class="footer-brand"><a class="brand footer-logo" href="#accueil" aria-label="M'yam, retour à l'accueil"><img class="brand-logo" src="assets/logo%20officiel%20.jpeg" alt="Logo M'yam" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="brand-fallback" hidden>M'yam<span class="brand-dot">.</span></span></a><p>Les saveurs du Cameroun</p><a class="button footer-join whatsapp-link is-unavailable" role="button" tabindex="0" aria-disabled="true" data-whatsapp>Chaîne bientôt disponible</a></div><div class="footer-links"><h2>Explorer</h2><a href="#fonctionnalites">Fonctionnalités</a><a href="#comment-ca-marche">Comment ça marche</a><a href="#a-propos">À propos</a><a href="#enquete">Enquête</a></div><div class="footer-links"><h2>Nous contacter</h2><a href="#enquete">Écris-nous via le formulaire</a><a href="#donnees">Données personnelles</a></div></div>
-    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> M'yam. Tous droits réservés.</span><a href="#accueil">Retour en haut ↑</a></div>
-  </footer>
+  <footer class="site-footer"><div class="container footer-main footer-grid"><div class="footer-brand"><a class="brand footer-logo" href="#accueil" aria-label="M'yam, retour à l'accueil"><img class="brand-logo" src="assets/logo%20officiel%20.jpeg" alt="Symbole M'yam"><span class="brand-lockup"><strong>M'YAM</strong><small>Les saveurs du Cameroun</small></span></a><p class="footer-description">Le réseau social culinaire qui invite à découvrir et partager les saveurs du Cameroun.</p><span class="footer-status"><span aria-hidden="true"></span>Innovation en développement</span></div><div class="footer-links"><h2>Explorer</h2><a href="index.html">Accueil</a><a href="fonctionnalites.html">Fonctionnalités</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="a-propos.html">À propos</a><a href="enquete.html">Enquête</a></div><div class="footer-links"><h2>Contact</h2><a href="contact.html">Contact</a><a class="footer-channel whatsapp-link is-unavailable" role="button" tabindex="0" aria-disabled="true" data-whatsapp data-whatsapp-label="Chaîne WhatsApp"><svg class="line-icon footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.8 8.2 9.5 9.5 0 0 1-4.1-.9L3.5 20l1.2-3.5a7.8 7.8 0 0 1-1.6-4.8 8.6 8.6 0 0 1 8.8-8.2 8.6 8.6 0 0 1 8.6 8Z"></path></svg><span class="i18n-label">Chaîne bientôt disponible</span></a><span class="footer-static"><svg class="line-icon footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg><span>Bertoua, Cameroun</span></span></div><div class="footer-links footer-legal"><h2>Informations légales</h2><a href="confidentialite.html">Politique de confidentialité</a><a href="confidentialite.html#suppression">Suppression de mes données</a><p class="footer-legal-note">Les nouveautés de M'yam seront communiquées au lancement du projet.</p></div></div><div class="container footer-bottom"><span>© <span id="current-year" data-current-year>2026</span> M'yam. Tous droits réservés.</span><strong>M'YAM — LES SAVEURS DU CAMEROUN</strong><span>Une innovation camerounaise en développement.</span></div></footer>
 </body>
 </html>

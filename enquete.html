@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7ef">
+  <meta name="description" content="Réponds à l'enquête M'yam pour nous aider à comprendre tes besoins culinaires.">
+  <title>Enquête — M'yam, Les saveurs du Cameroun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+<body data-page="enquete">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="M'yam, accueil"><img class="brand-logo" src="assets/logo%20officiel%20.jpeg" alt="Symbole M'yam"><span class="brand-lockup"><strong>M'YAM</strong><small>Les saveurs du Cameroun</small></span></a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="navigation" aria-label="Navigation principale">
+      <a class="nav-link" href="index.html">Accueil</a><a class="nav-link" href="fonctionnalites.html">Fonctionnalités</a><a class="nav-link" href="comment-ca-marche.html">Comment ça marche</a><a class="nav-link" href="a-propos.html">À propos</a><a class="nav-link active" href="enquete.html" aria-current="page">Enquête</a><a class="nav-link" href="contact.html">Contact</a><button class="language-toggle" type="button" data-language-toggle aria-label="Passer en anglais" lang="en">EN</button><a class="button button-small whatsapp-link is-unavailable" role="button" tabindex="0" aria-disabled="true" data-whatsapp>Chaîne bientôt disponible</a>
+    </nav>
+  </div></header>
+  <main class="page-main" id="contenu">
+    <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Ta voix compte</p><h1>Aide-nous à comprendre tes besoins</h1><p>Quelques réponses pour imaginer une expérience culinaire qui te ressemble.</p></div></section>
+    <section class="page-content"><div class="container form-layout">
+      <div class="form-intro"><p class="eyebrow">Enquête M'yam</p><h2>Chaque réponse nous aide à mieux cuisiner l'idée.</h2><p>Dis-nous comment tu vis la cuisine au quotidien et ce qui te serait utile. Les questions facultatives sont indiquées.</p><span class="duration-badge"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Environ 1 minute</span></div>
+      <form class="survey-form page-form" id="enquete-form" data-form-type="enquete" novalidate>
+        <div class="form-status" role="status" aria-live="polite" hidden></div>
+        <div class="form-progress" aria-label="Progression de l'enquête"><div class="progress-meta"><span>Progression</span><span class="progress-text">0 %</span></div><div class="progress-track" role="progressbar" aria-label="Progression de l'enquête" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-value"></div></div></div>
+        <div class="form-row"><label for="enquete-situation">Tu es… <span class="required">*</span></label><select id="enquete-situation" name="situation" required><option value="">Choisis une réponse</option><option value="etudiant">Étudiant·e</option><option value="travailleur">Travailleur·se</option><option value="foyer">Femme ou homme au foyer</option><option value="cuisinier">Cuisinier·ère</option><option value="autre">Autre</option></select></div>
+        <div class="form-row"><label for="enquete-difficulte">Quelle est ta principale difficulté pour bien manger ? <span class="required">*</span></label><textarea id="enquete-difficulte" name="difficulty" rows="3" maxlength="1200" required placeholder="Raconte-nous en quelques mots…"></textarea></div>
+        <div class="form-row"><label for="enquete-budget">Quel est ton budget habituel pour un repas ? <span class="optional">(facultatif, en FCFA)</span></label><input id="enquete-budget" name="budget_repas" type="text" inputmode="text" maxlength="100" placeholder="Indique une tranche en FCFA, si tu le souhaites"></div>
+        <div class="form-row"><label for="enquete-recettes">Où trouves-tu tes recettes ? <span class="required">*</span></label><textarea id="enquete-recettes" name="recipe_source" rows="2" maxlength="800" required placeholder="Famille, entourage, réseaux, vidéos…"></textarea></div>
+        <fieldset class="choice-group"><legend>Serais-tu prêt·e à publier tes recettes ? <span class="required">*</span></legend><label class="radio-option"><input type="radio" name="ready_to_publish" value="oui" required><span>Oui</span></label><label class="radio-option"><input type="radio" name="ready_to_publish" value="non"><span>Non</span></label></fieldset>
+        <fieldset class="choice-group"><legend>Serais-tu prêt·e à tester la première version ? <span class="required">*</span></legend><label class="radio-option"><input type="radio" name="ready_to_test" value="oui" required><span>Oui</span></label><label class="radio-option"><input type="radio" name="ready_to_test" value="non"><span>Non</span></label></fieldset>
+        <div class="form-row"><label for="enquete-nom">Ton nom <span class="optional">(facultatif)</span></label><input id="enquete-nom" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Comment t'appelles-tu ?"></div>
+        <div class="form-row"><label for="enquete-contact">E-mail ou WhatsApp <span class="required">*</span></label><input id="enquete-contact" name="contact" type="text" required maxlength="160" autocomplete="email" placeholder="Ton e-mail ou ton numéro"></div>
+        <div class="honeypot" aria-hidden="true"><label for="enquete-site">Ne pas remplir</label><input id="enquete-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="consent-option"><input name="consent" type="checkbox" required><span>J’accepte que mes réponses soient utilisées pour comprendre mes besoins et m’informer du lancement de M’yam. Je peux demander leur suppression. <a href="confidentialite.html">Lire la politique de confidentialité</a>. <span class="required">*</span></span></label>
+        <button class="button form-submit" type="submit"><span class="button-label">Envoyer mes réponses</span> <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        <p class="form-footnote">Les champs marqués d’un astérisque sont obligatoires. Tes réponses ne sont pas publiées.</p>
+      </form>
+    </div></section>
+    <section class="page-cta"><div class="container"><div class="page-cta-card"><div><h2>Restons en contact avec la communauté.</h2><p>Rejoins la chaîne officielle M’yam quand elle sera disponible.</p></div><a class="button whatsapp-link is-unavailable" role="button" tabindex="0" aria-disabled="true" data-whatsapp>Chaîne bientôt disponible</a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main footer-grid"><div class="footer-brand"><a class="brand footer-logo" href="index.html" aria-label="M'yam, accueil"><img class="brand-logo" src="assets/logo%20officiel%20.jpeg" alt="Symbole M'yam"><span class="brand-lockup"><strong>M'YAM</strong><small>Les saveurs du Cameroun</small></span></a><p class="footer-description">Le réseau social culinaire qui invite à découvrir et partager les saveurs du Cameroun.</p><span class="footer-status"><span aria-hidden="true"></span>Innovation en développement</span></div><div class="footer-links"><h2>Explorer</h2><a href="index.html">Accueil</a><a href="fonctionnalites.html">Fonctionnalités</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="a-propos.html">À propos</a><a href="enquete.html">Enquête</a></div><div class="footer-links"><h2>Contact</h2><a href="contact.html">Contact</a><a class="footer-channel whatsapp-link is-unavailable" role="button" tabindex="0" aria-disabled="true" data-whatsapp data-whatsapp-label="Chaîne WhatsApp"><svg class="line-icon footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.8 8.2 9.5 9.5 0 0 1-4.1-.9L3.5 20l1.2-3.5a7.8 7.8 0 0 1-1.6-4.8 8.6 8.6 0 0 1 8.8-8.2 8.6 8.6 0 0 1 8.6 8Z"></path></svg><span class="i18n-label">Chaîne bientôt disponible</span></a><span class="footer-static"><svg class="line-icon footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.2c0 5.2-7 11-7 11s-7-5.8-7-11a7 7 0 1 1 14 0Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg><span>Bertoua, Cameroun</span></span></div><div class="footer-links footer-legal"><h2>Informations légales</h2><a href="confidentialite.html">Politique de confidentialité</a><a href="confidentialite.html#suppression">Suppression de mes données</a><p class="footer-legal-note">Les nouveautés de M'yam seront communiquées au lancement du projet.</p></div></div><div class="container footer-bottom"><span>© <span data-current-year>2026</span> M'yam. Tous droits réservés.</span><strong>M'YAM — LES SAVEURS DU CAMEROUN</strong><span>Une innovation camerounaise en développement.</span></div></footer>
+</body>
+</html>

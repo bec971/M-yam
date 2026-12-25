@@ -1,6 +1,8 @@
 # M'yam — Les saveurs du Cameroun
 
-Landing page statique en HTML, CSS et JavaScript natifs. Aucun outil de build requis.
+Site statique multipage en HTML, CSS et JavaScript natifs. Aucun outil de build requis.
+
+Pages : `index.html`, `enquete.html`, `fonctionnalites.html`, `comment-ca-marche.html`, `a-propos.html`, `contact.html` et `confidentialite.html`. Le sélecteur EN/FR est disponible dans la navigation et son choix est conservé entre les pages.
 
 ## Ouvrir en local
 
@@ -10,11 +12,17 @@ Ouvre `index.html` dans un navigateur. Les sections et les visuels restent visib
 
 1. Crée un projet Supabase et exécute `supabase/schema.sql` dans l'éditeur SQL.
 2. Dans `js/config.js`, renseigne `SUPABASE_URL` et la clé publique **publishable** (ou la clé `anon` publique historique). Ne mets jamais une clé `service_role` ou secrète dans le code livré au navigateur.
-3. Le formulaire ne fait que des insertions. La table n'accorde pas au public la lecture, la modification ou la suppression des réponses.
+3. Les formulaires insèrent uniquement dans `enquete_reponses` ou `messages_contact`. RLS et privilèges SQL interdisent au public la lecture, la modification ou la suppression.
+
+## Renseigner l'équipe et la confidentialité
+
+- Les cartes de l'équipe ne s'affichent que si le tableau `window.MYAM_EQUIPE` dans `js/equipe.js` contient des noms et des rôles renseignés.
+- Complète les mentions `[À COMPLÉTER]` de `confidentialite.html` (contact pour les demandes de suppression et durée de conservation) avant d'activer la collecte.
+- Le budget d'enquête est une réponse libre en FCFA, car aucun seuil de tranche n'est défini dans les documents de référence.
 
 ## Configurer la chaîne WhatsApp
 
-Dans le même fichier `js/config.js`, remplace `COLLER_LE_LIEN_ICI` par le lien officiel communiqué pour la chaîne M'yam. Sans lien HTTPS, les boutons restent inactifs et indiquent « Chaîne bientôt disponible ».
+Le lien officiel fourni pour la chaîne est configuré dans `WHATSAPP_CHANNEL_URL` du fichier `js/config.js`. Sans lien HTTPS valide, les boutons restent inactifs et indiquent « Chaîne bientôt disponible ».
 
 ## Images et logo
 

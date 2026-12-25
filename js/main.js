@@ -4,6 +4,11 @@
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#navigation');
   const navLinks = [...document.querySelectorAll('.nav-link')];
+  const translate = (text) => window.MyamI18n ? window.MyamI18n.t(text) : text;
+  const setUiText = (element, text) => {
+    if (window.MyamI18n) window.MyamI18n.setText(element, text);
+    else element.textContent = text;
+  };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Progressive enhancement : sans IntersectionObserver, le contenu reste visible.
@@ -23,13 +28,13 @@
   if (menuButton && navigation) {
     const closeMenu = () => {
       menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+      menuButton.setAttribute('aria-label', translate('Ouvrir le menu'));
       navigation.classList.remove('is-open');
     };
     menuButton.addEventListener('click', () => {
       const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
       menuButton.setAttribute('aria-expanded', String(!isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
+      menuButton.setAttribute('aria-label', translate(isOpen ? 'Ouvrir le menu' : 'Fermer le menu'));
       navigation.classList.toggle('is-open', !isOpen);
     });
     navLinks.forEach((link) => link.addEventListener('click', closeMenu));
@@ -59,6 +64,7 @@
       });
     }, { rootMargin: '-25% 0px -65% 0px' });
     navLinks.forEach((link) => {
+      if (!link.hash) return;
       const section = document.querySelector(link.hash);
       if (section) sectionObserver.observe(section);
     });
@@ -79,7 +85,7 @@
       link.href = WHATSAPP_CHANNEL_URL;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Rejoindre la communauté';
+      setUiText(link.querySelector('.i18n-label') || link, link.dataset.whatsappLabel || 'Rejoindre la communauté');
       link.removeAttribute('aria-disabled');
       link.removeAttribute('role');
       link.removeAttribute('tabindex');
@@ -90,7 +96,7 @@
       link.removeAttribute('rel');
       link.setAttribute('aria-disabled', 'true');
       link.classList.add('is-unavailable');
-      link.textContent = 'Chaîne bientôt disponible';
+      setUiText(link.querySelector('.i18n-label') || link, 'Chaîne bientôt disponible');
       link.addEventListener('click', (event) => event.preventDefault());
       link.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
@@ -108,14 +114,14 @@
   const setStatus = (message, type = 'info', includeChannel = false) => {
     statusBox.replaceChildren();
     const text = document.createElement('span');
-    text.textContent = message;
+    setUiText(text, message);
     statusBox.append(text);
     statusBox.dataset.type = type;
     statusBox.hidden = false;
     if (includeChannel) {
       const channelButton = document.createElement('a');
       channelButton.className = `button${whatsappConfigured ? '' : ' is-unavailable'}`;
-      channelButton.textContent = whatsappConfigured ? 'Rejoindre la communauté' : 'Chaîne bientôt disponible';
+      setUiText(channelButton, whatsappConfigured ? 'Rejoindre la communauté' : 'Chaîne bientôt disponible');
       if (whatsappConfigured) {
         channelButton.href = WHATSAPP_CHANNEL_URL;
         channelButton.target = '_blank';
@@ -143,7 +149,7 @@
   if (!supabaseConfigured) {
     setStatus('Formulaire bientôt disponible. La configuration sécurisée de la collecte n’est pas encore terminée. Aucune réponse n’a été envoyée.', 'info');
     submitButton.disabled = true;
-    submitButton.textContent = 'Formulaire bientôt disponible';
+    setUiText(submitButton, 'Formulaire bientôt disponible');
     return;
   }
 
@@ -179,9 +185,11 @@
     }
 
     const response = {
+      situation: null,
       name: String(data.get('name') || '').trim() || null,
       contact,
       difficulty: String(data.get('difficulty') || '').trim() || null,
+      budget_repas: null,
       recipe_source: String(data.get('recipe_source') || '').trim() || null,
       ready_to_publish: readyToPublish === 'oui',
       ready_to_test: readyToTest === 'oui',
@@ -189,9 +197,9 @@
     };
 
     submitButton.disabled = true;
-    submitButton.textContent = 'Envoi en cours…';
+    setUiText(submitButton, 'Envoi en cours…');
     try {
-      const { error } = await supabaseClient.from('survey_responses').insert(response);
+      const { error } = await supabaseClient.from('enquete_reponses').insert(response);
       if (error) throw error;
       form.reset();
       setStatus('Merci pour tes réponses ! Elles ont bien été envoyées. Tu peux aussi rejoindre la communauté M’yam.', 'success', true);
@@ -199,7 +207,8 @@
       setStatus('L’envoi n’a pas abouti. Vérifie ta connexion puis réessaie dans un instant. Si le problème continue, réessaie plus tard.', 'error');
     } finally {
       submitButton.disabled = false;
-      submitButton.innerHTML = 'Envoyer mes réponses <span aria-hidden="true">→</span>';
+      submitButton.innerHTML = '<span class="button-label">Envoyer mes réponses</span> <span aria-hidden="true">→</span>';
+      setUiText(submitButton.querySelector('.button-label'), 'Envoyer mes réponses');
     }
   });
 })();

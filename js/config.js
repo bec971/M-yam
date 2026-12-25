@@ -4,4 +4,4 @@ const SUPABASE_URL = "";
 const SUPABASE_PUBLISHABLE_KEY = "";
 
 // Remplace uniquement par le lien officiel de la chaîne WhatsApp de M'yam.
-const WHATSAPP_CHANNEL_URL = "COLLER_LE_LIEN_ICI";
+const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbAcfQSJ3juwEva5Vo0C";
