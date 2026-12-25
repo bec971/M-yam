@@ -46,7 +46,7 @@
 .demo-caption { margin: 17px 0 10px; font-family: var(--font-heading); font-size: 12px; font-weight: 500; }
 .demo-input, .demo-textarea { margin-top: 9px; padding: 9px; border: 1px solid #EAE1D9; border-radius: 8px; color: #82776F; font-size: 8px; }
 .demo-textarea { min-height: 53px; }
-.demo-media { display: grid; min-height: 105px; place-items: center; border-radius: 10px; background: linear-gradient(140deg, #FBE2C7, #E9F2E9); color: var(--green); font-size: 24px; }
+.demo-media { display: grid; min-height: 105px; place-items: center; overflow: hidden; border-radius: 10px; background: linear-gradient(140deg, #FBE2C7, #E9F2E9); color: var(--green); font-size: 24px; } .demo-media img { width: 100%; height: 105px; object-fit: cover; }
 .demo-pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .demo-pill { padding: 5px 8px; border-radius: 99px; background: #EEF6F1; color: var(--green); font-size: 7px; }
 .demo-actions { display: flex; justify-content: space-around; margin-top: 15px; color: var(--orange); font-size: 16px; }
