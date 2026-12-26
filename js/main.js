@@ -79,6 +79,16 @@
       return false;
     }
   };
+  const buildWhatsAppUrl = (lines) => {
+    const number = typeof WHATSAPP_CONTACT_NUMBER === 'undefined' ? '' : String(WHATSAPP_CONTACT_NUMBER).replace(/\D/g, '');
+    if (!/^\d{7,15}$/.test(number)) return '';
+    const text = lines.filter(Boolean).join('\n');
+    return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  };
+  const openWhatsApp = (url) => {
+    if (!url) return;
+    try { window.open(url, '_blank', 'noopener'); } catch (_) { /* Le bouton du statut permet de réessayer. */ }
+  };
   const whatsappConfigured = isWhatsAppConfigured(typeof WHATSAPP_CHANNEL_URL === 'undefined' ? '' : WHATSAPP_CHANNEL_URL);
   document.querySelectorAll('[data-whatsapp]').forEach((link) => {
     if (whatsappConfigured) {
@@ -111,13 +121,22 @@
   if (!form) return;
   const statusBox = document.querySelector('#form-status');
   const submitButton = form.querySelector('[type="submit"]');
-  const setStatus = (message, type = 'info', includeChannel = false) => {
+  const setStatus = (message, type = 'info', includeChannel = false, whatsappUrl = '') => {
     statusBox.replaceChildren();
     const text = document.createElement('span');
     setUiText(text, message);
     statusBox.append(text);
     statusBox.dataset.type = type;
     statusBox.hidden = false;
+    if (whatsappUrl) {
+      const whatsappButton = document.createElement('a');
+      whatsappButton.className = 'button';
+      whatsappButton.href = whatsappUrl;
+      whatsappButton.target = '_blank';
+      whatsappButton.rel = 'noopener noreferrer';
+      setUiText(whatsappButton, 'Envoyer aussi sur WhatsApp');
+      statusBox.append(document.createElement('br'), whatsappButton);
+    }
     if (includeChannel) {
       const channelButton = document.createElement('a');
       channelButton.className = `button${whatsappConfigured ? '' : ' is-unavailable'}`;
@@ -196,13 +215,25 @@
       consent: true
     };
 
+    const whatsappUrl = buildWhatsAppUrl([
+      'Nouvelle réponse à l’enquête M’yam',
+      response.name ? `Nom : ${response.name}` : '',
+      `Contact : ${response.contact}`,
+      response.difficulty ? `Difficulté : ${response.difficulty}` : '',
+      response.recipe_source ? `Source des recettes : ${response.recipe_source}` : '',
+      `Prêt·e à publier : ${response.ready_to_publish ? 'Oui' : 'Non'}`,
+      `Prêt·e à tester : ${response.ready_to_test ? 'Oui' : 'Non'}`
+    ]);
+    // Ouvre WhatsApp vers l'équipe pendant le geste d'envoi ; le bouton du statut sert de secours si l'onglet est bloqué.
+    openWhatsApp(whatsappUrl);
+
     submitButton.disabled = true;
     setUiText(submitButton, 'Envoi en cours…');
     try {
       const { error } = await supabaseClient.from('enquete_reponses').insert(response);
       if (error) throw error;
       form.reset();
-      setStatus('Merci pour tes réponses ! Elles ont bien été envoyées. Tu peux aussi rejoindre la communauté M’yam.', 'success', true);
+      setStatus('Merci pour tes réponses ! Elles ont bien été envoyées. Tu peux aussi rejoindre la communauté M’yam.', 'success', true, whatsappUrl);
     } catch (_) {
       setStatus('L’envoi n’a pas abouti. Vérifie ta connexion puis réessaie dans un instant. Si le problème continue, réessaie plus tard.', 'error');
     } finally {

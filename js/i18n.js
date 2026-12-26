@@ -79,6 +79,19 @@
     'Durée de conservation :': 'Retention period:'
   });
 
+  Object.assign(english, {
+    'Tu veux découvrir la tech et faire partie de la jeunesse qui va innover à Bertoua ? Le Tech Bootcamp est le meilleur endroit pour commencer : tu y développes tes compétences localement, avant de lancer tes propres projets.': 'Want to discover tech and be part of the young people who will innovate in Bertoua? Tech Bootcamp is the best place to start: you build your skills locally before launching your own projects.',
+    'Tu veux découvrir la tech et faire partie de la jeunesse qui va innover à Bertoua ? C’est le meilleur endroit où te rendre : tu y développes tes compétences d’abord localement, avant de passer à l’étape suivante et de lancer tes propres projets, comme nous l’avons fait avec M’yam.': 'Want to discover tech and be part of the young people who will innovate in Bertoua? It is the best place to go: you build your skills locally first, before moving on and launching your own projects, as we did with M’yam.',
+    'Découvrir le Tech Bootcamp': 'Discover Tech Bootcamp',
+    'Bertoua innove': 'Bertoua innovates',
+    'Le Tech Bootcamp,': 'Tech Bootcamp,',
+    'là où tout commence.': 'where it all begins.',
+    'La photo de groupe de l’équipe M’yam au Tech Bootcamp de Bertoua': 'The M’yam team group photo at the Tech Bootcamp in Bertoua',
+    'Téléphone / WhatsApp': 'Phone / WhatsApp',
+    'Contacte directement l’équipe M’yam au +237 659 50 20 36.': 'Contact the M’yam team directly at +237 659 50 20 36.',
+    'Envoyer aussi sur WhatsApp': 'Also send on WhatsApp'
+  });
+
   const attributeEnglish = {
     'Passer en anglais': 'Switch to English', 'Passer en français': 'Switch to French',
     'Navigation principale': 'Main navigation', 'Ouvrir le menu': 'Open menu', 'Fermer le menu': 'Close menu',

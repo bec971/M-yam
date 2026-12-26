@@ -42,6 +42,16 @@
   } catch (_) {
     whatsappConfigured = false;
   }
+  const buildWhatsAppUrl = (lines) => {
+    const number = typeof WHATSAPP_CONTACT_NUMBER === 'undefined' ? '' : String(WHATSAPP_CONTACT_NUMBER).replace(/\D/g, '');
+    if (!/^\d{7,15}$/.test(number)) return '';
+    const text = lines.filter(Boolean).join('\n');
+    return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  };
+  const openWhatsApp = (url) => {
+    if (!url) return;
+    try { window.open(url, '_blank', 'noopener'); } catch (_) { /* Le bouton du statut permet de réessayer. */ }
+  };
   document.querySelectorAll('[data-whatsapp]').forEach((link) => {
     if (whatsappConfigured) {
       link.href = whatsappUrl;
@@ -137,7 +147,7 @@
     && window.supabase
     && typeof window.supabase.createClient === 'function';
 
-  const setStatus = (form, message, type = 'info', showChannel = false) => {
+  const setStatus = (form, message, type = 'info', showChannel = false, whatsappUrl = '') => {
     const box = form.querySelector('.form-status');
     box.replaceChildren();
     const copy = document.createElement('span');
@@ -145,6 +155,15 @@
     box.append(copy);
     box.dataset.type = type;
     box.hidden = false;
+    if (whatsappUrl) {
+      const whatsappButton = document.createElement('a');
+      whatsappButton.className = 'button';
+      whatsappButton.href = whatsappUrl;
+      whatsappButton.target = '_blank';
+      whatsappButton.rel = 'noopener noreferrer';
+      setUiText(whatsappButton, 'Envoyer aussi sur WhatsApp');
+      box.append(document.createElement('br'), whatsappButton);
+    }
     if (showChannel) {
       const channel = document.createElement('a');
       channel.className = `button${whatsappConfigured ? '' : ' is-unavailable'}`;
@@ -220,6 +239,25 @@
         consent: true
       };
       const table = type === 'enquete' ? 'enquete_reponses' : 'messages_contact';
+      const whatsappUrl = buildWhatsAppUrl(type === 'enquete' ? [
+        'Nouvelle réponse à l’enquête M’yam',
+        row.name ? `Nom : ${row.name}` : '',
+        `Contact : ${row.contact}`,
+        row.situation ? `Situation : ${row.situation}` : '',
+        row.difficulty ? `Difficulté : ${row.difficulty}` : '',
+        row.budget_repas ? `Budget repas : ${row.budget_repas}` : '',
+        row.recipe_source ? `Source des recettes : ${row.recipe_source}` : '',
+        `Prêt·e à publier : ${row.ready_to_publish ? 'Oui' : 'Non'}`,
+        `Prêt·e à tester : ${row.ready_to_test ? 'Oui' : 'Non'}`
+      ] : [
+        'Nouveau message via le formulaire de contact M’yam',
+        row.name ? `Nom : ${row.name}` : '',
+        `Contact : ${row.contact}`,
+        `Objet : ${row.subject}`,
+        `Message : ${row.message}`
+      ]);
+      // Ouvre WhatsApp vers l'équipe pendant le geste d'envoi ; le bouton du statut sert de secours si l'onglet est bloqué.
+      openWhatsApp(whatsappUrl);
       submit.disabled = true;
       setUiText(submit, 'Envoi en cours…');
       form.querySelector('.form-status').hidden = true;
@@ -232,7 +270,7 @@
           form.querySelector('.progress-value').style.width = '0%';
           form.querySelector('.progress-text').textContent = '0 %';
         }
-        setStatus(form, type === 'enquete' ? 'Merci pour tes réponses ! Elles ont bien été envoyées.' : 'Merci pour ton message ! Il a bien été envoyé.', 'success', true);
+        setStatus(form, type === 'enquete' ? 'Merci pour tes réponses ! Elles ont bien été envoyées.' : 'Merci pour ton message ! Il a bien été envoyé.', 'success', true, whatsappUrl);
       } catch (_) {
         setStatus(form, 'L’envoi n’a pas abouti. Vérifie ta connexion puis réessaie dans un instant.', 'error');
       } finally {
