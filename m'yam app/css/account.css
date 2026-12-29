@@ -40,7 +40,9 @@ button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid rgb
 .input-wrap input { width:100%; min-width:0; height:100%; padding:0; border:0; outline:0; background:transparent; color:var(--ink); font-size:14px; }
 .input-wrap input::placeholder { color:#777; opacity:1; }.input-wrap:focus-within { border-color:var(--green); box-shadow:0 0 0 3px rgba(20,125,114,.08); }
 .password-wrap { padding-right:8px; }.password-wrap input { padding-right:3px; }.password-toggle { width:36px; height:36px; display:grid; flex:0 0 auto; place-items:center; border:0; border-radius:9px; background:transparent; color:#646464; cursor:pointer; }.password-toggle .icon { width:19px; height:19px; }
-.forgot-link { min-height:44px; display:flex; align-items:center; justify-content:flex-end; margin-top:20px; color:var(--primary); font-size:13px; }
+.forgot-link { min-height:44px; display:flex; align-items:center; justify-content:flex-end; margin-top:20px; border:0; background:transparent; color:var(--primary); font-size:13px; cursor:pointer; }
+.resend-confirmation { width:100%; justify-content:center; margin:8px 0 0; }
+.forgot-link:disabled { color:#8A7A70; cursor:wait; }
 .submit-button { width:100%; min-height:48px; margin-top:20px; padding:0 16px; border:0; border-radius:13px; background:var(--primary); color:#fff; font-size:14px; font-weight:600; cursor:pointer; }.submit-button:hover { background:#B73700; }.submit-button:disabled { opacity:.72; cursor:wait; }
 .account-mobile-note { display:none; }
 .account-footer { min-height:72px; display:flex; align-items:center; justify-content:center; padding:12px 20px; color:#646464; font-size:12px; text-align:center; }

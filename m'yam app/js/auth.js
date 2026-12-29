@@ -249,6 +249,25 @@
         }
         setMode('login', { email, keepNotice: true });
         setNotice("Compte créé ! Vérifiez votre boîte mail : cliquez sur le lien de confirmation reçu, puis connectez-vous.", 'success');
+        const resend = document.createElement('button');
+        resend.type = 'button';
+        resend.className = 'forgot-link resend-confirmation';
+        resend.textContent = "Renvoyer l'e-mail de confirmation";
+        resend.addEventListener('click', async () => {
+          resend.disabled = true;
+          resend.textContent = 'Envoi en cours…';
+          try {
+            await backend.resendConfirmation(email);
+            setNotice('Un nouvel e-mail de confirmation a été envoyé. Vérifiez aussi vos courriers indésirables.', 'success');
+          } catch (error) {
+            setNotice(backend.describeAuthError
+              ? backend.describeAuthError(error)
+              : backend.friendlyError(error, 'Impossible de renvoyer l’e-mail. Réessayez.'), 'error');
+            resend.disabled = false;
+            resend.textContent = "Renvoyer l'e-mail de confirmation";
+          }
+        });
+        notice.insertAdjacentElement('afterend', resend);
       } catch (error) {
         setNotice(backend.friendlyError(error, 'Création du compte impossible. Réessayez.'), 'error');
         setBusy(false);

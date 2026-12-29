@@ -316,9 +316,15 @@
     return data;
   };
 
+  const appOrigin = () => {
+    const origin = window.location.origin;
+    if (origin && /^https:\/\//.test(origin) && origin !== 'null') return origin;
+    return 'https://m-yam.vercel.app';
+  };
+
   const signUp = async (email, password, displayName) => {
     if (!client) throw new Error('Service indisponible.');
-    const redirectTo = new URL('connexion.html', window.location.href);
+    const redirectTo = new URL('/m%27yam%20app/connexion.html', appOrigin());
     redirectTo.searchParams.set('next', 'regles.html');
     const { data, error } = await client.auth.signUp({
       email,
@@ -378,9 +384,22 @@
 
   const resetPassword = async (email) => {
     if (!client) throw new Error('Service indisponible.');
-    const redirectTo = new URL('connexion.html', window.location.href);
+    const redirectTo = new URL('/m%27yam%20app/connexion.html', appOrigin());
     redirectTo.searchParams.set('reset', '1');
     const { data, error } = await client.auth.resetPasswordForEmail(email, { redirectTo: redirectTo.href });
+    if (error) throw error;
+    return data;
+  };
+
+  const resendConfirmation = async (email) => {
+    if (!client) throw new Error('Service indisponible.');
+    const redirectTo = new URL('/m%27yam%20app/connexion.html', appOrigin());
+    redirectTo.searchParams.set('next', 'regles.html');
+    const { data, error } = await client.auth.resend({
+      type: 'signup',
+      email,
+      options: { emailRedirectTo: redirectTo.href }
+    });
     if (error) throw error;
     return data;
   };
