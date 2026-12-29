@@ -71,7 +71,7 @@
       return 'Le nouveau mot de passe doit être différent de l’actuel.';
     }
     if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || status === 429 || /rate limit|too many requests/i.test(message)) {
-      return 'Trop de tentatives. Patientez quelques minutes avant de réessayer.';
+      return 'L’envoi d’e-mail est temporairement limité par Supabase. Patientez quelques minutes avant de réessayer; vérifiez aussi vos courriers indésirables.';
     }
     if (code === 'email_address_invalid' || code === 'validation_failed' || /invalid email|unable to validate email/i.test(message)) {
       return 'Adresse e-mail invalide.';
@@ -107,7 +107,7 @@
     if (/user already registered|already been registered/.test(lower)) return 'Un compte existe déjà avec cette adresse. Connectez-vous.';
     if (/weak password|password should be at least/.test(lower)) return 'Le mot de passe doit contenir au moins 6 caractères.';
     if (/rate limit|too many requests|over_email_send_rate_limit|over_request_rate_limit/.test(lower) || status === 429) {
-      return 'Trop de tentatives. Réessayez dans quelques minutes.';
+      return 'L’envoi d’e-mail est temporairement limité par Supabase. Patientez quelques minutes, puis réessayez.';
     }
     if (/invalid email|unable to validate email|email address.*invalid/.test(lower)) return 'Saisissez une adresse e-mail valide.';
     if (/payload too large|exceeded the maximum allowed size|file size|too large/.test(lower) || status === 413) {
