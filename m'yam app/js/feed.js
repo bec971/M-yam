@@ -28,6 +28,32 @@
 
   const escapeUrl = (value) => encodeURIComponent(String(value || ''));
 
+  const recipeUrl = (recipe) => new URL(`recette.html?id=${escapeUrl(recipe.id)}`, window.location.href).href;
+
+  const shareRecipe = async (recipe, button) => {
+    const url = recipeUrl(recipe);
+    const text = `${recipe.title} — ${recipe.price || "Plat M'YAM"}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: recipe.title, text, url });
+        showToast('Recette partagée.');
+        return;
+      }
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      if (navigator.clipboard && url) {
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('Lien de la recette copié.');
+          return;
+        } catch (_) { /* lien non copiable */ }
+      }
+      showToast('Impossible d’ouvrir le partage pour le moment.');
+    }
+  };
+
   const createMedia = (recipe) => {
     const wrap = document.createElement('span');
     wrap.className = 'post-media-wrap';
@@ -157,7 +183,14 @@
     commentCount.textContent = String(recipe.commentsCount || 0);
     comment.append(commentCount);
 
-    actions.append(like, comment);
+    const share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'share-button';
+    share.setAttribute('aria-label', `Partager ${recipe.title}`);
+    share.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg><span>Partager</span>';
+    share.addEventListener('click', () => shareRecipe(recipe, share));
+
+    actions.append(like, comment, share);
     const meta = document.createElement('span');
     meta.className = 'post-meta';
     meta.textContent = `${recipe.portions || 'Portions libres'} · ${recipe.time || 'Non précisé'}`;

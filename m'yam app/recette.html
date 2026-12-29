@@ -33,14 +33,20 @@
   <header class="sub-header">
     <a class="round-button sub-back" href="fil.html" aria-label="Retour au fil d'actualité"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
     <h1>Détail du plat</h1>
-    <button type="button" class="round-button fav-toggle sub-action" data-save aria-pressed="false" aria-label="Enregistrer cette recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>
+    <div class="sub-actions">
+      <button type="button" class="round-button recipe-share" data-share aria-label="Partager cette recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg></button>
+      <button type="button" class="round-button fav-toggle sub-action" data-save aria-pressed="false" aria-label="Enregistrer cette recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>
+    </div>
   </header>
 
   <main class="app-content recipe-content">
     <div class="app-frame recipe-frame">
       <div class="recipe-topbar">
         <a class="back-link" href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Retour au fil d'actualité</a>
-        <button type="button" class="save-button" data-save aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z"/></svg><span data-save-label>Enregistrer</span></button>
+        <div class="recipe-top-actions">
+          <button type="button" class="share-button save-button" data-share aria-label="Partager cette recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg><span>Partager</span></button>
+          <button type="button" class="save-button" data-save aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z"/></svg><span data-save-label>Enregistrer</span></button>
+        </div>
       </div>
 
       <div class="recipe-layout">

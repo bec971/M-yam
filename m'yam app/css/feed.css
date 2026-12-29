@@ -30,8 +30,10 @@
 .post-desc { margin:8px 0 0; color:var(--muted-2); font-size:14px; line-height:1.5; }
 .post-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
 .post-actions { display:flex; align-items:center; gap:16px; }
-.like-button,.comment-link { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0; border:0; background:none; color:#4A4A4A; font-size:13px; font-weight:500; }
-.like-button .icon,.comment-link .icon { width:19px; height:19px; }
+.like-button,.comment-link,.share-button { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0; border:0; background:none; color:#4A4A4A; font-size:13px; font-weight:500; }
+.like-button .icon,.comment-link .icon,.share-button .icon { width:19px; height:19px; }
+.share-button:hover { color:var(--green); }
+.share-button[disabled] { opacity:.55; cursor:wait; }
 .like-button:hover,.comment-link:hover { color:var(--primary); }
 .like-button.is-liked { color:var(--primary); }
 .like-button.is-liked .icon { fill:currentColor; }

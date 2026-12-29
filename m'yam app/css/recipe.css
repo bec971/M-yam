@@ -1,4 +1,10 @@
 /* Recipe detail — Stitch desktop & mobile */
+.sub-actions { position:absolute; right:20px; top:50%; display:flex; align-items:center; gap:8px; transform:translateY(-50%); }
+.sub-actions .sub-action { position:static; transform:none; }
+.recipe-share { width:44px; height:44px; }
+.recipe-top-actions { display:flex; align-items:center; gap:8px; }
+.share-button.save-button { border-color:var(--outline); background:#fff; color:var(--ink); }
+.share-button.save-button .icon { fill:none; }
 .recipe-content { padding:16px 20px 112px; }
 .recipe-topbar { display:none; }
 .recipe-frame { width:100%; }

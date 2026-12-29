@@ -87,6 +87,42 @@
     });
   };
 
+  const recipeUrl = (recipe) => new URL(`recette.html?id=${encodeURIComponent(recipe.id)}`, window.location.href).href;
+
+  const shareRecipe = async (recipe) => {
+    const url = recipeUrl(recipe);
+    const text = `${recipe.title} — ${recipe.price || "Plat M'YAM"}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: recipe.title, text, url });
+        return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, '_blank', 'noopener,noreferrer');
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(url);
+          const message = document.createElement('p');
+          message.className = 'comment-error';
+          message.textContent = 'Lien de la recette copié.';
+          commentList?.append(message);
+          return;
+        } catch (_) { /* copie impossible */ }
+      }
+      const message = document.createElement('p');
+      message.className = 'comment-error';
+      message.textContent = 'Impossible d’ouvrir le partage pour le moment.';
+      commentList?.append(message);
+    }
+  };
+
+  document.querySelectorAll('[data-share]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (activeRecipe) shareRecipe(activeRecipe);
+    });
+  });
+
   const comments = [];
   const commentList = $('#comment-list');
   const commentsCount = $('#comments-count');
