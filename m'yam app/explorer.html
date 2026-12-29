@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7EF">
+  <title>Explorer &amp; Recherche — M'YAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/explorer.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/explorer.js" defer></script>
+</head>
+<body class="app-page" data-page="explorer">
+  <aside class="app-sidebar" aria-label="Navigation de l'application">
+    <a class="sidebar-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Explorer</small></span></a>
+    <a class="sidebar-publish" href="publier.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publier</a>
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+      <a href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Accueil</a>
+      <a class="is-active" href="explorer.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Recherche</a>
+      <a href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>Profil</a>
+      <a href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Paramètres</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <a class="sidebar-user" href="profil.html"><span class="avatar">AN</span><span><strong>Amina Nkolo</strong><small>Douala · Littoral</small></span></a>
+  </aside>
+
+  <header class="m-topbar">
+    <a class="m-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Explorer</small></span></a>
+    <a class="round-button" href="fil.html" aria-label="Retour à l'accueil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+  </header>
+
+  <main class="app-content explore-content">
+    <div class="app-frame">
+      <h1 class="explore-title">Explorer &amp; Recherche</h1>
+
+      <label class="explore-search" for="explore-query">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="explore-query" type="search" placeholder="Ndolé, eru, plantain, astuce étudiant..." autocomplete="off" aria-label="Rechercher un plat, un ingrédient, une astuce ou un membre">
+      </label>
+
+      <div class="explore-chips" role="group" aria-label="Recherches suggérées">
+        <button type="button" class="explore-chip" data-chip="query" data-value="Ndolé">Ndolé</button>
+        <button type="button" class="explore-chip" data-chip="query" data-value="Koki">Koki</button>
+        <button type="button" class="explore-chip" data-chip="budget">Repas &lt; 1 000 FCFA</button>
+      </div>
+
+      <section class="search-results" id="search-results" aria-labelledby="results-title" hidden>
+        <div class="results-head">
+          <h2 id="results-title">Résultats</h2>
+          <span id="search-count"></span>
+        </div>
+        <div class="result-list" id="result-list"></div>
+        <div class="search-empty" id="search-empty" hidden>
+          <p id="search-empty-text">Aucune recette ne correspond à votre recherche pour le moment.</p>
+          <button type="button" class="clear-search" id="clear-search">Effacer la recherche</button>
+        </div>
+      </section>
+
+      <div class="explore-catalog" id="explore-catalog">
+        <section class="explore-section" aria-labelledby="regions-heading">
+          <h2 class="section-title" id="regions-heading">Mets des régions du Cameroun</h2>
+          <div class="region-grid">
+            <button type="button" class="region-card" data-region-title="Littoral" data-regions="Littoral"><strong>Littoral</strong><small>Ndolé, mbongo tchobi</small></button>
+            <button type="button" class="region-card" data-region-title="Ouest" data-regions="Ouest"><strong>Ouest</strong><small>Taro sauce jaune, koki</small></button>
+            <button type="button" class="region-card region-card--desktop" data-region-title="Centre" data-regions="Centre"><strong>Centre</strong><small>Okok sucré, sangah</small></button>
+            <button type="button" class="region-card" data-region-title="Sud-Ouest" data-regions="Sud-Ouest"><strong>Sud-Ouest</strong><small>Eru, water fufu</small></button>
+            <button type="button" class="region-card region-card--desktop" data-region-title="Grand Nord" data-regions="Grand Nord"><strong>Grand Nord</strong><small>Kilichi, foléré, bouillie</small></button>
+            <button type="button" class="region-card region-card--mobile" data-region-title="Centre &amp; Sud" data-regions="Centre,Sud"><strong>Centre &amp; Sud</strong><small>Okok, sanga, kpém</small></button>
+          </div>
+        </section>
+
+        <section class="explore-section" aria-labelledby="categories-heading">
+          <h2 class="section-title" id="categories-heading">Catégories populaires</h2>
+          <div class="category-grid">
+            <a class="category-card" href="fil.html?cat=astuces">
+              <svg class="icon cat-orange" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11.2V16c3 2.6 8 2.6 11 0v-4.8M21.5 9v6"/></svg>
+              <span>Astuces étudiants</span>
+              <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <a class="category-card" href="fil.html?cat=petitprix">
+              <svg class="icon cat-green" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 12h.01M17.5 12h.01"/></svg>
+              <span>Repas économiques (&lt; 1 500 FCFA)</span>
+              <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <a class="category-card" href="fil.html?cat=cameroun">
+              <svg class="icon cat-orange" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.8M9.5 2.5h5"/></svg>
+              <span>Recettes rapides</span>
+              <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <a class="category-card" href="fil.html?cat=astuces">
+              <svg class="icon cat-green" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5C11 3.5 5 6.7 5 13a6.5 6.5 0 0 0 6.5 6.5c6.3 0 9-7.5 9-16Z"/><path d="M3.5 21c3-5.5 7.2-9.2 13-12"/></svg>
+              <span>Anti-gaspillage</span>
+              <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="m-tabbar" aria-label="Navigation mobile">
+    <div class="m-tabbar-inner">
+      <a class="m-tab" href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Accueil</span></a>
+      <a class="m-tab is-active" href="explorer.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Recherche</span></a>
+      <span aria-hidden="true"></span>
+      <a class="m-tab" href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg><span>Profil</span></a>
+      <a class="m-tab" href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Paramètres</span></a>
+    </div>
+    <a class="m-fab" href="publier.html" aria-label="Publier une recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  </nav>
+</body>
+</html>

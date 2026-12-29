@@ -6,7 +6,7 @@
  *
  * Pense à changer VERSION à chaque modification du site pour renouveler le cache.
  */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE_PREFIX = 'myam-';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${VERSION}`;

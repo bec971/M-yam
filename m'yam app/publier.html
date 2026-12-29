@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7EF">
+  <title>Publier sur M'YAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/publish.css">
+  <script src="js/publish.js" defer></script>
+</head>
+<body class="app-page" data-page="publier">
+  <aside class="app-sidebar" aria-label="Navigation de l'application">
+    <a class="sidebar-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Publication</small></span></a>
+    <a class="sidebar-publish is-active" href="publier.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publier</a>
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+      <a href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Accueil</a>
+      <a href="explorer.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Recherche</a>
+      <a href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>Profil</a>
+      <a href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Paramètres</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <a class="sidebar-user" href="profil.html"><span class="avatar">AN</span><span><strong>Amina Nkolo</strong><small>Douala · Littoral</small></span></a>
+  </aside>
+
+  <header class="sub-header">
+    <a class="round-button sub-back" href="fil.html" aria-label="Annuler et revenir au fil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    <h1>Publier sur M'YAM</h1>
+  </header>
+
+  <main class="app-content publish-content">
+    <div class="app-frame publish-frame">
+      <div class="publish-heading">
+        <h1>Publier sur M'YAM</h1>
+        <a class="cancel-link" href="fil.html">Annuler</a>
+      </div>
+
+      <p class="notice" id="publish-status" role="status" aria-live="polite" hidden></p>
+
+      <form class="publish-layout" id="publish-form" novalidate>
+        <div class="publish-main">
+          <section class="publish-card" aria-labelledby="text-title">
+            <div class="field-head">
+              <h2 id="text-title">Votre texte culinaire</h2>
+              <span class="required-tag">Obligatoire</span>
+            </div>
+            <label class="sr-only" for="publish-text">Votre texte culinaire</label>
+            <textarea id="publish-text" name="text" rows="6" placeholder="Partagez une recette, une question ou une astuce étudiant..." aria-describedby="text-hint"></textarea>
+            <small class="sr-only" id="text-hint">Décrivez votre plat, sa préparation ou votre astuce.</small>
+          </section>
+
+          <section class="publish-card" aria-labelledby="media-title">
+            <div class="field-head">
+              <h2 id="media-title">Photo ou vidéo à l'appui</h2>
+              <span class="required-tag">Obligatoire</span>
+            </div>
+            <div class="upload-zone" id="upload-zone">
+              <button type="button" class="upload-empty" id="upload-trigger">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h2.9l1.6-2.5h8l1.6 2.5h2.9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.3"/><path d="M19 2v5M16.5 4.5h5"/></svg>
+                <strong>Ajouter une photo ou une courte vidéo</strong>
+                <small>Cliquez pour simuler l'ajout d'un plat</small>
+              </button>
+              <div class="upload-preview" id="upload-preview" hidden>
+                <img src="../stitch_m_yam_project_analysis/mobile/7._publier_une_recette_image_1.png" alt="Aperçu du plat ajouté : plantains mûrs et omelette">
+                <span class="upload-caption">diner-plantain-oeufs.jpg · Photo simulée</span>
+                <button type="button" class="upload-remove" id="upload-remove" aria-label="Retirer la photo ajoutée"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="publish-side">
+          <section class="publish-card tip-card" aria-labelledby="tip-title">
+            <div class="tip-head">
+              <h2 id="tip-title"><svg class="icon tip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11.2V16c3 2.6 8 2.6 11 0v-4.8M21.5 9v6"/></svg>Astuce étudiant</h2>
+              <button type="button" class="switch" id="student-tip" role="switch" aria-checked="false" aria-label="Marquer comme astuce étudiant"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            </div>
+
+            <div class="publish-fields">
+              <label class="pub-field pub-field--category" for="publish-category">
+                <span>Catégorie (facultatif)</span>
+                <span class="pub-select"><select id="publish-category" name="category"><option>Cuisine camerounaise</option><option>Astuce étudiante</option><option>Repas économique</option><option>Recette rapide</option><option>Pâtisserie &amp; beignets</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              </label>
+              <label class="pub-field pub-field--cost" for="publish-cost">
+                <span>Coût estimé (FCFA)</span>
+                <input id="publish-cost" name="cost" type="text" inputmode="numeric" placeholder="Ex. 1500" autocomplete="off">
+              </label>
+              <label class="pub-field" for="publish-portions">
+                <span>Portions</span>
+                <input id="publish-portions" name="portions" type="text" inputmode="numeric" placeholder="Ex. 2" autocomplete="off">
+              </label>
+              <label class="pub-field" for="publish-time">
+                <span>Temps (min)</span>
+                <input id="publish-time" name="time" type="text" inputmode="numeric" placeholder="Ex. 20" autocomplete="off">
+              </label>
+            </div>
+          </section>
+
+          <button class="publish-submit" type="submit" id="publish-submit">Publier sur M'YAM</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

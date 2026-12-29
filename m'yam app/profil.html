@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7EF">
+  <title>Mon profil — M'YAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</head>
+<body class="app-page" data-page="profil">
+  <aside class="app-sidebar" aria-label="Navigation de l'application">
+    <a class="sidebar-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Mon profil</small></span></a>
+    <a class="sidebar-publish" href="publier.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publier</a>
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+      <a href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Accueil</a>
+      <a href="explorer.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Recherche</a>
+      <a class="is-active" href="profil.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>Profil</a>
+      <a href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Paramètres</a>
+    </nav>
+  </aside>
+
+  <header class="m-topbar">
+    <a class="m-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Mon profil</small></span></a>
+    <a class="round-button" href="fil.html" aria-label="Retour à l'accueil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+  </header>
+
+  <main class="app-content profile-content">
+    <div class="app-frame profile-frame">
+      <section class="profile-head" aria-labelledby="profile-name">
+        <div class="profile-person">
+          <span class="avatar profile-avatar" aria-hidden="true">AN</span>
+          <div class="profile-identity">
+            <h1 id="profile-name">Amina Nkolo</h1>
+            <p class="profile-place">Douala · Littoral</p>
+            <p class="profile-tagline">Douala · Littoral — Passionnée de cuisine du Littoral et d'astuces à petit budget.</p>
+          </div>
+        </div>
+        <p class="profile-bio-mobile">Passionnée de cuisine du Littoral et d'astuces pour bien manger à petit budget au marché.</p>
+        <div class="profile-stats" role="list" aria-label="Statistiques du profil">
+          <div class="profile-stat" role="listitem"><strong>14</strong><small>Publications</small></div>
+          <div class="profile-stat" role="listitem"><strong>128</strong><small class="label-desktop">J'aime</small><small class="label-mobile">J'aime reçus</small></div>
+          <div class="profile-stat" role="listitem"><strong class="stat-orange">1 500 F</strong><small>Budget / jour</small></div>
+        </div>
+      </section>
+
+      <div class="profile-tabs" role="tablist" aria-label="Sections du profil">
+        <button type="button" class="profile-tab is-active" role="tab" id="tab-recipes" aria-selected="true" aria-controls="panel-recipes" data-profile-tab="recipes">Recettes</button>
+        <button type="button" class="profile-tab" role="tab" id="tab-favorites" aria-selected="false" aria-controls="panel-favorites" data-profile-tab="favorites" tabindex="-1">Favoris</button>
+        <button type="button" class="profile-tab profile-tab--mobile" role="tab" id="tab-prefs" aria-selected="false" aria-controls="panel-prefs" data-profile-tab="prefs" tabindex="-1">Préférences</button>
+      </div>
+
+      <section class="profile-panel" id="panel-recipes" role="tabpanel" aria-labelledby="tab-recipes">
+        <div class="profile-grid" id="recipes-list"></div>
+        <p class="profile-empty" id="recipes-empty" hidden>Aucune recette publiée pour le moment.</p>
+      </section>
+
+      <section class="profile-panel" id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+        <div class="profile-grid" id="favorites-list"></div>
+        <div class="profile-empty-card" id="favorites-empty" hidden>
+          <p>Aucune recette enregistrée pour le moment.</p>
+          <a class="profile-empty-link" href="explorer.html">Explorer les recettes</a>
+        </div>
+      </section>
+
+      <section class="profile-panel" id="panel-prefs" role="tabpanel" aria-labelledby="tab-prefs" hidden>
+        <div class="profile-prefs">
+          <div class="pref-summary">
+            <div class="pref-summary-row">
+              <span class="pref-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><small>Ville &amp; région</small><strong id="pref-location">Yaoundé · Centre</strong></div>
+            </div>
+            <div class="pref-summary-row">
+              <span class="pref-icon pref-icon--green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+              <div><small>Budget indicatif</small><strong id="pref-budget">&lt; 1 500 FCFA / jour</strong></div>
+            </div>
+          </div>
+          <div class="pref-block">
+            <small>Régions dont vous aimez les mets</small>
+            <div class="pref-chips" id="pref-regions"></div>
+          </div>
+          <div class="pref-block">
+            <small>Thèmes &amp; astuces</small>
+            <div class="pref-chips" id="pref-themes"></div>
+          </div>
+          <a class="pref-edit" href="centres-interet.html">Modifier mes préférences<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="m-tabbar" aria-label="Navigation mobile">
+    <div class="m-tabbar-inner">
+      <a class="m-tab" href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Accueil</span></a>
+      <a class="m-tab" href="explorer.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Recherche</span></a>
+      <span aria-hidden="true"></span>
+      <a class="m-tab is-active" href="profil.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg><span>Profil</span></a>
+      <a class="m-tab" href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Paramètres</span></a>
+    </div>
+    <a class="m-fab" href="publier.html" aria-label="Publier une recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  </nav>
+</body>
+</html>

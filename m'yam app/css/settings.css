@@ -1,0 +1,95 @@
+/* Settings — Stitch desktop & mobile */
+.settings-content { padding:160px 20px 104px; }
+.settings-frame { width:100%; }
+.settings-title { display:none; }
+.settings-columns { display:flex; flex-direction:column; }
+.settings-col { display:contents; }
+.settings-group { margin-top:16px; }
+.settings-group:first-child { margin-top:0; }
+.group-prefs { order:1; }
+.group-notifs { order:2; }
+.group-account { order:3; }
+.group-session { order:4; }
+
+.settings-label { margin:0 0 6px; color:#666; font-family:'Inter',Arial,sans-serif; font-size:12.5px; font-weight:400; line-height:1.3; }
+.settings-card { overflow:hidden; border:1px solid var(--outline); border-radius:16px; background:#fff; }
+
+.setting-row { width:100%; min-height:52px; display:flex; align-items:center; gap:12px; padding:8px 14px; border:0; background:#fff; color:var(--ink); text-align:left; }
+button.setting-row { transition:background .12s ease; }
+button.setting-row:hover,a.setting-row:hover { background:#FFFCF9; }
+.setting-row+.setting-row { border-top:1px solid var(--line); }
+.setting-row>.icon:first-child { width:20px; height:20px; }
+.icon-orange { color:var(--primary); }
+.icon-green { color:var(--green); }
+.icon-ink { color:var(--ink); }
+.setting-copy { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.setting-copy strong { display:block; font-size:15.5px; font-weight:600; line-height:1.3; letter-spacing:-.05px; }
+.setting-copy small { display:block; color:var(--muted-2); font-size:11.5px; line-height:1.35; }
+.setting-row .chevron { width:17px; height:17px; color:#6E6E6E; }
+.setting-row .switch { width:23px; height:23px; border-radius:7px; }
+.setting-row .switch[aria-checked="false"] { border-color:#C8C6C5; background:#fff; color:transparent; }
+.setting-row .switch[aria-checked="true"] { border-color:var(--primary); background:var(--primary); color:#fff; }
+.setting-row .switch .icon { width:14px; height:14px; stroke-width:2.6; }
+.setting-row--logout>.icon:first-child { color:var(--primary); }
+.setting-row--logout .setting-copy strong { color:var(--primary); font-size:15.5px; }
+
+/* Modal */
+.modal-backdrop { position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:20px; background:rgba(37,37,37,.46); }
+.modal-backdrop[hidden] { display:none; }
+.settings-modal { width:min(100%,440px); max-height:calc(100vh - 40px); overflow:auto; padding:20px; border-radius:20px; background:#fff; box-shadow:0 24px 60px rgba(0,0,0,.22); }
+.modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.modal-head h2 { margin:0; padding-top:3px; font-family:'Fredoka','Trebuchet MS',sans-serif; font-size:21px; font-weight:700; line-height:1.25; letter-spacing:-.1px; }
+.modal-close { width:36px; height:36px; display:grid; place-items:center; flex:0 0 auto; padding:0; border:1px solid var(--outline); border-radius:50%; background:#fff; color:#4A4A4A; }
+.modal-close:hover { background:var(--cream); }
+.modal-close .icon { width:17px; height:17px; }
+.modal-body { margin-top:14px; }
+.modal-intro { margin:0 0 14px; color:var(--muted-2); font-size:13px; line-height:1.5; }
+.modal-field { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; color:#4A4A4A; font-size:12.5px; font-weight:500; }
+.modal-field input { width:100%; height:44px; padding:0 13px; border:1px solid #D9D7D6; border-radius:12px; background:#fff; color:var(--ink); font-size:14px; font-weight:400; }
+.modal-field input:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(20,125,114,.08); outline:0; }
+.modal-field input.is-invalid { border-color:#D2502A; box-shadow:0 0 0 3px rgba(210,80,42,.1); }
+.modal-subtitle { margin:0 0 8px; color:#4A4A4A; font-size:12.5px; font-weight:500; }
+.modal-chips { display:flex; flex-wrap:wrap; gap:7px; }
+.modal-chip { min-height:36px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border:1px solid var(--outline); border-radius:999px; background:#fff; color:#3F3F3F; font-size:13px; font-weight:500; line-height:1; }
+.modal-chip .icon { display:none; width:14px; height:14px; stroke-width:2.3; }
+.modal-chip.is-selected { border-color:var(--green); background:var(--green); color:#fff; }
+.modal-chip.is-selected .icon { display:block; }
+.modal-period { display:inline-flex; gap:2px; margin-bottom:12px; padding:3px; border-radius:999px; background:#F6F0EA; }
+.modal-period button { min-height:28px; padding:0 14px; border:0; border-radius:999px; background:transparent; color:var(--muted-2); font-size:12px; font-weight:500; }
+.modal-period button.is-active { background:var(--primary); color:#fff; }
+.modal-options { display:grid; grid-template-columns:1fr; gap:8px; }
+.modal-option { min-height:42px; padding:6px 14px; border:1px solid var(--outline); border-radius:12px; background:#fff; color:#3F3F3F; font-size:13.5px; font-weight:500; text-align:left; }
+.modal-option:hover { border-color:#C8C6C5; }
+.modal-option.is-selected { border-color:var(--primary); background:var(--primary-soft); color:var(--primary); }
+.modal-info { margin:0; padding:0; list-style:none; display:grid; gap:10px; }
+.modal-info li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:9px; color:#444; font-size:13px; line-height:1.5; }
+.modal-info .icon { width:18px; height:18px; margin-top:1px; color:var(--green); }
+.modal-error { margin:-4px 0 0; color:#8F2500; font-size:12.5px; line-height:1.4; }
+.modal-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.btn-ghost { min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 18px; border:1px solid var(--outline); border-radius:12px; background:#fff; color:#3F3F3F; font-size:13.5px; font-weight:500; }
+.btn-ghost:hover { background:var(--cream); }
+.modal-actions .btn-primary { min-height:44px; padding-inline:20px; font-size:13.5px; }
+
+@media (min-width:900px) {
+  .settings-content { padding:22px 32px 56px 0; }
+  .settings-frame { max-width:936px; }
+  .settings-title { display:block; margin:0 0 22px; font-family:'Fredoka','Trebuchet MS',sans-serif; font-size:26px; font-weight:700; line-height:1.2; letter-spacing:-.25px; }
+  .settings-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:24px; }
+  .settings-col { display:flex; flex-direction:column; gap:22px; min-width:0; }
+  .settings-group { margin-top:0; }
+  .settings-label { margin-bottom:10px; font-size:13px; }
+  .settings-card { border-radius:16px; }
+  .setting-row { min-height:68px; gap:13px; padding:14px 18px; }
+  .setting-row>.icon:first-child { width:20px; height:20px; }
+  .setting-copy strong { font-size:16px; }
+  .setting-copy small { font-size:12px; }
+  .setting-row .chevron { width:17px; height:17px; }
+  .setting-row .switch { width:24px; height:24px; border-radius:8px; }
+  .settings-modal { padding:24px; }
+}
+@media (max-width:380px) {
+  .settings-content { padding-inline:16px; }
+  .setting-row { padding-inline:12px; gap:10px; }
+  .setting-copy strong { font-size:14.5px; }
+  .settings-modal { padding:16px; }
+}

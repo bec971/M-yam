@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7EF">
+  <title>Confidentialité et règles — M'YAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <script src="js/onboarding.js" defer></script>
+</head>
+<body>
+  <main class="rules-layout">
+    <header class="step-header">
+      <a class="step-back" href="connexion.html?mode=register" aria-label="Retour à la création de compte"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Retour</span></a>
+      <p class="step-counter">Étape <strong>1</strong> sur 2</p>
+    </header>
+
+    <div class="step-progress" role="progressbar" aria-label="Progression de l’inscription" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1"><span></span></div>
+
+    <section class="rules-intro" aria-labelledby="rules-title">
+      <h1 id="rules-title">Confidentialité et esprit<br class="desktop-break"> de la communauté</h1>
+      <p>Avant d'entrer, voici comment nous protégeons vos données et gardons M'YAM utile et bienveillant.</p>
+    </section>
+
+    <form class="rules-form" id="rules-form">
+      <div class="rules-grid">
+        <article class="rule-card">
+          <span class="rule-icon rule-green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/></svg></span>
+          <div><h2>Données minimales uniquement</h2><p>Votre ville, vos régions favorites et votre budget indicatif servent uniquement à personnaliser votre fil.</p></div>
+        </article>
+        <article class="rule-card">
+          <span class="rule-icon rule-orange"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-4 3 2 4-5 4 6"/></svg></span>
+          <div><h2>100 % culinaire et authentique</h2><p>Chaque publication contient un texte lié à la cuisine et au moins une photo ou vidéo réelle.</p></div>
+        </article>
+        <article class="rule-card">
+          <span class="rule-icon rule-green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><h2>Respect et modération active</h2><p>Tous les plats sont valorisés sans distinction de budget. Tout contenu abusif ou hors sujet peut être signalé.</p></div>
+        </article>
+      </div>
+
+      <div class="consent-panel">
+        <label class="consent-label" for="rules-consent"><input id="rules-consent" type="checkbox" required><span>J'accepte la politique de confidentialité et m'engage à respecter les règles de la communauté M'YAM.</span></label>
+        <button class="continue-button" type="submit" disabled>Accepter et continuer</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

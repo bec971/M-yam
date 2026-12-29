@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7EF">
+  <title>Détail du plat — M'YAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/recipe.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/recipe.js" defer></script>
+</head>
+<body class="app-page" data-page="recette">
+  <aside class="app-sidebar" aria-label="Navigation de l'application">
+    <a class="sidebar-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Détail du plat</small></span></a>
+    <a class="sidebar-publish" href="publier.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publier</a>
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+      <a class="is-active" href="fil.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Accueil</a>
+      <a href="explorer.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Recherche</a>
+      <a href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>Profil</a>
+      <a href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Paramètres</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <a class="sidebar-user" href="profil.html"><span class="avatar">AN</span><span><strong>Amina Nkolo</strong><small>Douala · Littoral</small></span></a>
+  </aside>
+
+  <header class="sub-header">
+    <a class="round-button sub-back" href="fil.html" aria-label="Retour au fil d'actualité"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    <h1>Détail du plat</h1>
+    <button type="button" class="round-button fav-toggle sub-action" data-save aria-pressed="false" aria-label="Enregistrer cette recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z"/></svg></button>
+  </header>
+
+  <main class="app-content recipe-content">
+    <div class="app-frame recipe-frame">
+      <div class="recipe-topbar">
+        <a class="back-link" href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Retour au fil d'actualité</a>
+        <button type="button" class="save-button" data-save aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1Z"/></svg><span data-save-label>Enregistrer</span></button>
+      </div>
+
+      <div class="recipe-layout">
+        <div class="recipe-main">
+          <article class="recipe-hero-card">
+            <div class="recipe-photo"><img id="recipe-image" src="../stitch_m_yam_project_analysis/mobile/5._fil_d_actualit_image_1.png" alt="Ndolé royal aux crevettes servi avec du riz, des plantains mûrs et un poisson braisé"></div>
+            <div class="recipe-hero-body">
+              <div class="recipe-kicker"><span class="badge badge-green" id="recipe-badge">Littoral · Douala</span><span class="recipe-price" id="recipe-price">~ 3 500 FCFA</span></div>
+              <h2 class="recipe-title" id="recipe-title">Ndolé royal aux crevettes</h2>
+              <p class="recipe-desc" id="recipe-desc">Astuce pour enlever l'amertume sans perdre la couleur : deux lavages rapides à l'eau tiède avec une pincée de sel gemme.</p>
+
+              <div class="recipe-mobile-extra">
+                <div class="recipe-stats">
+                  <div class="stat-tile"><small>Temps</small><strong id="recipe-time">45 min</strong></div>
+                  <div class="stat-tile"><small>Portions</small><strong id="recipe-portions">4 pers.</strong></div>
+                  <div class="stat-tile"><small>Coût estimatif</small><strong class="stat-accent" id="recipe-per">~ 875 F / pers.</strong></div>
+                </div>
+                <a class="recipe-author-row" href="profil.html">
+                  <span class="avatar" id="recipe-initials">AN</span>
+                  <span class="recipe-author-copy"><strong id="recipe-author">Amina Nkolo</strong><small>Voir le profil culinaire</small></span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="info-card steps-card" aria-labelledby="steps-title">
+            <h3 id="steps-title">Étapes de préparation</h3>
+            <ol class="steps-list" id="steps-list">
+              <li><span class="step-num">1</span><span>Mixer les arachides trempées avec l'ail, le gingembre et un peu d'eau jusqu'à obtenir une pâte lisse.</span></li>
+              <li><span class="step-num">2</span><span>Cuire la pâte d'arachide à feu doux 15 min en remuant régulièrement pour éviter qu'elle n'accroche.</span></li>
+              <li><span class="step-num">3</span><span>Ajouter les feuilles de ndolé essorées et laisser mijoter 10 min avec les crevettes séchées.</span></li>
+              <li><span class="step-num">4</span><span>Faire revenir les oignons et crevettes fraîches dans un peu d'huile chaude, verser sur le ndolé et servir.</span></li>
+            </ol>
+          </article>
+
+          <article class="info-card comments-card" id="commentaires" aria-labelledby="comments-title">
+            <div class="comments-head">
+              <h3 id="comments-title">Commentaires (<span id="comments-count">2</span>)</h3>
+              <button type="button" class="mobile-like" data-mobile-like aria-pressed="false" aria-label="J'aime cette recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5-8.8 10-8.8 10s-8.8-5-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span id="mobile-like-count">48</span></button>
+            </div>
+            <div class="comment-list" id="comment-list">
+              <div class="comment-item"><div class="comment-meta"><strong>Kevin Mbarga</strong><span>Il y a 2 h</span></div><p>L'astuce du lavage à l'eau tiède marche vraiment bien, zéro amertume !</p></div>
+              <div class="comment-item"><div class="comment-meta"><strong>Clarisse Tanyi</strong><span>Hier</span></div><p>Testé dimanche avec des bâtons de manioc, toute la famille a adoré.</p></div>
+            </div>
+            <form class="comment-form" id="comment-form" novalidate>
+              <label class="sr-only" for="comment-input">Ajouter un commentaire ou une astuce</label>
+              <input id="comment-input" type="text" placeholder="Ajouter un commentaire ou une astuce..." autocomplete="off" maxlength="240">
+              <button type="submit" aria-label="Envoyer le commentaire"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></svg></button>
+            </form>
+          </article>
+        </div>
+
+        <aside class="recipe-rail" aria-label="Auteur et ingrédients">
+          <section class="author-card" aria-label="Auteur de la recette">
+            <a class="author-head" href="profil.html">
+              <span class="avatar" id="author-initials">AN</span>
+              <span class="author-copy"><strong id="author-name">Amina Nkolo</strong><small id="author-place">Douala · Littoral</small></span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </a>
+            <div class="author-divider"></div>
+            <div class="recipe-stats">
+              <div class="stat-tile"><small>Temps</small><strong id="author-time">45 min</strong></div>
+              <div class="stat-tile"><small>Portions</small><strong id="author-portions">4 pers.</strong></div>
+              <div class="stat-tile"><small>Par pers.</small><strong class="stat-accent" id="author-per">~ 875 F</strong></div>
+            </div>
+          </section>
+
+          <section class="info-card ingredients-card" aria-labelledby="ingredients-title">
+            <div class="ingredients-head">
+              <h3 id="ingredients-title">Ingrédients &amp; budget marché</h3>
+              <small>Estimation FCFA</small>
+            </div>
+            <div class="ingredient-list" id="ingredient-list">
+              <label class="ingredient-row"><input type="checkbox"><span class="ingredient-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="ingredient-name">Feuilles de ndolé lavées (2 tas)</span><span class="ingredient-price">~ 800 F</span></label>
+              <label class="ingredient-row"><input type="checkbox"><span class="ingredient-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="ingredient-name">Arachides fraîches mixées (250 g)</span><span class="ingredient-price">~ 600 F</span></label>
+              <label class="ingredient-row"><input type="checkbox"><span class="ingredient-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="ingredient-name">Crevettes fraîches &amp; séchées</span><span class="ingredient-price">~ 1 200 F</span></label>
+              <label class="ingredient-row"><input type="checkbox"><span class="ingredient-check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="ingredient-name">Plantains mûrs, ail, oignon, huile</span><span class="ingredient-price">~ 900 F</span></label>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <nav class="m-tabbar" aria-label="Navigation mobile">
+    <div class="m-tabbar-inner">
+      <a class="m-tab is-active" href="fil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Accueil</span></a>
+      <a class="m-tab" href="explorer.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Recherche</span></a>
+      <span aria-hidden="true"></span>
+      <a class="m-tab" href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg><span>Profil</span></a>
+      <a class="m-tab" href="parametres.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Paramètres</span></a>
+    </div>
+    <a class="m-fab" href="publier.html" aria-label="Publier une recette"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+  </nav>
+</body>
+</html>

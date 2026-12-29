@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF7EF">
+  <title>Personnalisez vos saveurs — M'YAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/interests.css">
+  <script src="js/interests.js" defer></script>
+</head>
+<body class="interests-page">
+  <main class="interests-layout">
+    <header class="step-header">
+      <a class="step-back" href="regles.html" aria-label="Retour à l'étape précédente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Retour</span></a>
+      <p class="step-counter">Étape <strong>2</strong> sur 2</p>
+      <a class="skip-link" href="fil.html">Passer</a>
+    </header>
+
+    <div class="step-progress step-progress--full" role="progressbar" aria-label="Progression de l'inscription" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2"><span></span></div>
+
+    <section class="interests-intro" aria-labelledby="interests-title">
+      <h1 id="interests-title">Personnalisez vos saveurs</h1>
+      <p>Facultatif : aidez-nous à préparer votre premier fil de recettes et d'astuces.</p>
+    </section>
+
+    <form class="interests-form" id="interests-form" novalidate>
+      <div class="interests-grid">
+        <div class="interests-col">
+          <section class="pref-card card-location" aria-labelledby="location-title">
+            <h2 class="pref-title" id="location-title"><svg class="icon icon-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Votre localisation</h2>
+            <div class="field-row">
+              <label class="pref-field" for="city"><span>Ta ville</span><input id="city" name="city" type="text" value="Yaoundé" autocomplete="address-level2"></label>
+              <label class="pref-field" for="region"><span>Ta région</span><span class="select-wrap"><select id="region" name="region" autocomplete="address-level1"><option>Centre</option><option>Littoral</option><option>Ouest</option><option>Sud-Ouest</option><option>Nord</option><option>Extrême-Nord</option><option>Est</option><option>Sud</option><option>Adamaoua</option><option>Nord-Ouest</option></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
+            </div>
+          </section>
+
+          <section class="pref-card card-budget" aria-labelledby="budget-title">
+            <div class="budget-head">
+              <h2 class="pref-title" id="budget-title">Budget indicatif</h2>
+              <div class="period-toggle" role="group" aria-label="Période du budget">
+                <button type="button" class="period-btn is-active" data-period="day" aria-pressed="true">Journalier</button>
+                <button type="button" class="period-btn" data-period="month" aria-pressed="false">Mensuel</button>
+              </div>
+            </div>
+            <div class="budget-options" role="group" aria-label="Choisir un budget indicatif">
+              <button type="button" class="budget-chip is-selected" aria-pressed="true" data-day="&lt; 1 500 FCFA" data-month="&lt; 45 000 FCFA">&lt; 1 500 FCFA</button>
+              <button type="button" class="budget-chip" aria-pressed="false" data-day="1 500 – 3 500" data-month="45 000 – 105 000">1 500 – 3 500</button>
+              <button type="button" class="budget-chip" aria-pressed="false" data-day="3 500+ FCFA" data-month="105 000+ FCFA">3 500+ FCFA</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="interests-col">
+          <section class="pref-card card-regions" aria-labelledby="regions-title">
+            <h2 class="pref-title" id="regions-title">Les régions dont tu aimes les mets</h2>
+            <div class="chip-group" role="group" aria-label="Régions préférées">
+              <button type="button" class="choice-chip is-selected" aria-pressed="true" data-value="Littoral"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Littoral (Ndolé)</button>
+              <button type="button" class="choice-chip is-selected" aria-pressed="true" data-value="Ouest"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ouest (Taro)</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Centre"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Centre (Okok)</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Sud-Ouest"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sud-Ouest (Eru)</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Grand Nord"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Grand Nord (Foléré)</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Est & Sud"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Est &amp; Sud</button>
+            </div>
+          </section>
+
+          <section class="pref-card card-themes" aria-labelledby="themes-title">
+            <h2 class="pref-title" id="themes-title">Thèmes &amp; astuces</h2>
+            <div class="chip-group" role="group" aria-label="Thèmes et astuces">
+              <button type="button" class="choice-chip is-selected" aria-pressed="true" data-value="Astuces étudiants"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Astuces étudiants</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Repas économiques"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Repas économiques</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Recettes rapides"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Recettes rapides</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Anti-gaspillage"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Anti-gaspillage</button>
+              <button type="button" class="choice-chip" aria-pressed="false" data-value="Pâtisserie & beignets"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pâtisserie &amp; beignets</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="interests-footer">
+        <button class="enter-button" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8m-3-8v4a3 3 0 0 0 6 0V3m-3 8v10m9-18c-2 2-3 5-3 9h6c0-4-1-7-3-9Zm0 9v9"/></svg>Entrer dans M'YAM</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

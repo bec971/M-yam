@@ -1,0 +1,104 @@
+/* Profile — Stitch desktop & mobile */
+.profile-content { padding:196px 20px 100px; }
+.profile-frame { width:100%; }
+
+.profile-head { padding:18px 16px 16px; border:1px solid var(--outline); border-radius:18px; background:#fff; }
+.profile-person { display:flex; align-items:center; gap:14px; }
+.profile-avatar { width:54px; height:54px; font-size:16px; font-weight:700; }
+.profile-identity { min-width:0; flex:1; }
+.profile-identity h1 { margin:0; font-family:'Fredoka','Trebuchet MS',sans-serif; font-size:20px; font-weight:700; line-height:1.2; letter-spacing:-.1px; }
+.profile-place { margin:3px 0 0; color:var(--muted-2); font-size:13px; line-height:1.3; }
+.profile-tagline { display:none; }
+.profile-bio-mobile { margin:14px 0 0; color:#333; font-size:13px; line-height:1.55; }
+
+.profile-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px; }
+.profile-stat { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:62px; padding:8px 5px; border-radius:12px; background:var(--cream); text-align:center; }
+.profile-stat strong { font-size:18px; font-weight:700; line-height:1.15; color:var(--ink); }
+.profile-stat strong.stat-orange { color:var(--primary); }
+.profile-stat small { color:var(--muted-2); font-size:10.5px; line-height:1.25; }
+.label-desktop { display:none; }
+.label-mobile { display:inline; }
+
+.profile-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; margin-top:18px; padding:4px; border:1px solid var(--outline); border-radius:15px; background:#fff; }
+.profile-tab { min-height:38px; padding:0 8px; border:0; border-radius:11px; background:transparent; color:#555; font-size:13px; font-weight:500; line-height:1; white-space:nowrap; transition:background .12s ease,color .12s ease; }
+.profile-tab:hover { color:var(--ink); }
+.profile-tab.is-active { background:var(--primary); color:#fff; font-weight:600; }
+.profile-tab--mobile { display:block; }
+
+.profile-panel { margin-top:18px; }
+.profile-panel[hidden] { display:none; }
+.profile-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+.profile-recipe { display:flex; align-items:center; gap:12px; min-width:0; padding:10px; border:1px solid var(--outline); border-radius:16px; background:#fff; }
+.recipe-thumb { width:66px; height:66px; flex:0 0 auto; overflow:hidden; border-radius:10px; background:#F3EDE6; }
+.recipe-thumb img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
+.recipe-thumb:hover img { transform:scale(1.05); }
+.recipe-info { flex:1; min-width:0; }
+.recipe-info h3 { margin:0; font-family:'Fredoka','Trebuchet MS',sans-serif; font-size:15.5px; font-weight:600; line-height:1.25; letter-spacing:-.05px; }
+.recipe-info h3 a:hover { color:var(--primary); }
+.recipe-meta { margin:4px 0 0; color:var(--primary); font-size:12.5px; font-weight:600; line-height:1.3; }
+.recipe-social { margin:4px 0 0; color:var(--muted-2); font-size:11.5px; line-height:1.35; }
+
+.profile-empty { margin:0; padding:26px 16px; border:1px dashed #D9C9BB; border-radius:16px; background:#FFFCF8; color:var(--muted-2); font-size:13.5px; text-align:center; }
+.profile-empty[hidden] { display:none; }
+.profile-empty-card { padding:28px 18px; border:1px dashed #D9C9BB; border-radius:16px; background:#FFFCF8; text-align:center; }
+.profile-empty-card[hidden] { display:none; }
+.profile-empty-card p { margin:0; color:var(--muted-2); font-size:13.5px; line-height:1.5; }
+.profile-empty-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; margin-top:14px; padding:0 18px; border:1px solid var(--primary); border-radius:999px; color:var(--primary); font-size:13px; font-weight:600; }
+.profile-empty-link:hover { background:var(--primary-soft); }
+
+/* Mobile preferences panel */
+.profile-prefs { padding:16px; border:1px solid var(--outline); border-radius:16px; background:#fff; }
+.pref-summary { display:grid; gap:8px; }
+.pref-summary-row { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:12px; background:var(--cream); }
+.pref-icon { width:34px; height:34px; display:grid; place-items:center; flex:0 0 auto; border-radius:50%; background:#fff; color:var(--primary); }
+.pref-icon--green { color:var(--green); }
+.pref-icon .icon { width:18px; height:18px; }
+.pref-summary-row div { min-width:0; }
+.pref-summary-row small { display:block; color:var(--muted-2); font-size:11px; line-height:1.3; }
+.pref-summary-row strong { display:block; margin-top:1px; font-size:13.5px; font-weight:600; line-height:1.3; }
+.pref-block { margin-top:16px; }
+.pref-block>small { display:block; margin-bottom:8px; color:var(--muted-2); font-size:11.5px; }
+.pref-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.pref-chip { display:inline-flex; align-items:center; min-height:28px; padding:0 12px; border:1px solid var(--green-border); border-radius:999px; background:var(--green-soft); color:var(--green-dark); font-size:12px; font-weight:500; line-height:1; }
+.pref-edit { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; margin-top:18px; border-radius:12px; background:var(--primary); color:#fff; font-size:13.5px; font-weight:600; }
+.pref-edit:hover { background:#B73700; }
+.pref-edit .icon { width:17px; height:17px; }
+
+@media (min-width:900px) {
+  .profile-content { padding:22px 32px 56px 0; }
+  .profile-frame { max-width:936px; }
+
+  .profile-head { display:flex; align-items:center; gap:20px; padding:22px 24px; border-radius:18px; }
+  .profile-person { flex:1; min-width:0; gap:16px; }
+  .profile-avatar { width:64px; height:64px; font-size:20px; }
+  .profile-identity h1 { font-size:27px; line-height:1.15; letter-spacing:-.2px; }
+  .profile-place { display:none; }
+  .profile-tagline { display:block; max-width:500px; margin:7px 0 0; color:var(--muted-2); font-size:14px; line-height:1.45; }
+  .profile-bio-mobile { display:none; }
+  .profile-stats { flex:0 0 auto; display:flex; gap:10px; margin-top:0; }
+  .profile-stat { width:92px; min-height:58px; padding:8px 6px; }
+  .profile-stat strong { font-size:18px; }
+  .profile-stat small { font-size:11px; }
+  .label-desktop { display:inline; }
+  .label-mobile { display:none; }
+
+  .profile-tabs { display:inline-flex; gap:0; margin-top:20px; padding:4px; border-radius:13px; }
+  .profile-tab { min-height:36px; padding:0 22px; border-radius:9px; font-size:13.5px; }
+  .profile-tab--mobile { display:none; }
+
+  .profile-panel { margin-top:22px; }
+  .profile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .profile-recipe { display:block; padding:0; overflow:hidden; border-radius:16px; }
+  .recipe-thumb { display:block; width:100%; height:178px; border-radius:0; }
+  .recipe-info { padding:15px 16px 16px; }
+  .recipe-info h3 { font-size:18px; line-height:1.25; }
+  .recipe-meta { margin-top:6px; font-size:13px; }
+  .recipe-social { margin-top:4px; font-size:12.5px; }
+  .profile-empty-card { padding:44px 24px; }
+}
+
+@media (max-width:380px) {
+  .profile-content { padding-inline:16px; }
+  .profile-tab { font-size:12px; padding-inline:4px; }
+  .recipe-info h3 { font-size:14.5px; }
+}
