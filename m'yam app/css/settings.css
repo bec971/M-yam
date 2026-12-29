@@ -1,5 +1,5 @@
 /* Settings — Stitch desktop & mobile */
-.settings-content { padding:160px 20px 104px; }
+.settings-content { padding:20px 20px 104px; }
 .settings-frame { width:100%; }
 .settings-title { display:none; }
 .settings-columns { display:flex; flex-direction:column; }

@@ -1,5 +1,5 @@
 /* Explorer & Recherche — Stitch desktop & mobile */
-.explore-content { padding:148px 20px 108px; }
+.explore-content { padding:20px 20px 108px; }
 .explore-title { display:none; }
 .explore-search { display:flex; align-items:center; gap:11px; height:46px; padding:0 16px; border:1px solid var(--outline); border-radius:999px; background:#fff; color:#777; transition:border-color .12s ease,box-shadow .12s ease; }
 .explore-search:focus-within { border-color:var(--green); box-shadow:0 0 0 3px rgba(20,125,114,.08); }
