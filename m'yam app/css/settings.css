@@ -69,6 +69,8 @@ button.setting-row:hover,a.setting-row:hover { background:#FFFCF9; }
 .btn-ghost { min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0 18px; border:1px solid var(--outline); border-radius:12px; background:#fff; color:#3F3F3F; font-size:13.5px; font-weight:500; }
 .btn-ghost:hover { background:var(--cream); }
 .modal-actions .btn-primary { min-height:44px; padding-inline:20px; font-size:13.5px; }
+.modal-actions button:disabled { opacity:.72; cursor:wait; }
+.modal-actions .btn-ghost { min-height:44px; }
 
 @media (min-width:900px) {
   .settings-content { padding:22px 32px 56px 0; }

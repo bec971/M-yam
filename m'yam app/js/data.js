@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const IMG = '../stitch_m_yam_project_analysis/mobile/';
+  const IMG = 'assets/images/';
 
   const recipes = [
     {
@@ -24,7 +24,7 @@
       perPersonLong: '~ 875 F / pers.',
       likes: 48,
       commentsCount: 12,
-      image: IMG + '5._fil_d_actualit_image_1.png',
+      image: IMG + 'ndole.jpg',
       imageAlt: 'Ndolé royal aux crevettes servi avec du riz, des plantains mûrs et un poisson braisé',
       ingredients: [
         { label: 'Feuilles de ndolé lavées (2 tas)', price: '~ 800 F' },
@@ -64,7 +64,7 @@
       perPersonLong: '~ 700 F / pers.',
       likes: 93,
       commentsCount: 21,
-      image: IMG + '5._fil_d_actualit_image_2.png',
+      image: IMG + 'plantain.jpg',
       imageAlt: 'Assiette de plantains mûrs dorés accompagnés d’une omelette aux tomates et oignons',
       ingredients: [
         { label: 'Plantain mûr (1 doigt)', price: '~ 250 F' },
@@ -104,7 +104,7 @@
       perPersonLong: '~ 833 F / pers.',
       likes: 64,
       commentsCount: 18,
-      image: IMG + '5._fil_d_actualit_image_3.png',
+      image: IMG + 'eru.jpg',
       imageAlt: 'Bol d’eru au poisson fumé accompagné de water fufu et de piment',
       ingredients: [
         { label: "Feuilles d'eru (waterleaf)", price: '~ 700 F' },
@@ -126,6 +126,12 @@
     }
   ];
 
+  recipes.forEach((recipe) => {
+    recipe.source = 'demo';
+    recipe.isDemo = true;
+    recipe.mediaType = 'photo';
+  });
+
   const storage = {
     read(key, fallback) {
       try {
@@ -139,33 +145,40 @@
       try {
         window.localStorage.setItem(key, JSON.stringify(value));
       } catch (error) {
-        /* Storage may be unavailable; demo keeps working in memory only. */
+        /* Storage may be unavailable; la sélection reste en mémoire. */
       }
     }
   };
 
   const likes = storage.read('myam:likes', []);
   const saved = storage.read('myam:saved', ['plantain']);
-
   const normalize = (value) => String(value || '').toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+  const demoRecipes = recipes.slice();
+
   window.MYAM = {
-    recipes,
+    demoRecipes,
+    recipes: demoRecipes.slice(),
+    setRemoteRecipes(remoteRecipes) {
+      this.recipes = [...(remoteRecipes || []), ...demoRecipes];
+      return this.recipes;
+    },
     byId(id) {
-      return recipes.find((recipe) => recipe.id === id) || recipes[0];
+      return this.recipes.find((recipe) => recipe.id === id) || null;
     },
     search(query) {
       const term = normalize(query).trim();
       if (!term) return [];
-      return recipes.filter((recipe) => {
+      return this.recipes.filter((recipe) => {
         const haystack = normalize([
           recipe.title,
           recipe.author,
           recipe.place,
           recipe.badge,
+          recipe.category,
           (recipe.regions || []).join(' '),
           recipe.description,
-          recipe.ingredients.map((item) => item.label).join(' ')
+          (recipe.ingredients || []).map((item) => item.label).join(' ')
         ].join(' '));
         return term.split(/\s+/).every((word) => haystack.includes(word));
       });
@@ -175,6 +188,7 @@
     },
     likeCount(id) {
       const recipe = this.byId(id);
+      if (!recipe) return 0;
       return recipe.likes + (likes.includes(id) ? 1 : 0);
     },
     toggleLike(id) {

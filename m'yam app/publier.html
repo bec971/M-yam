@@ -10,9 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/shell.css">
   <link rel="stylesheet" href="css/publish.css">
+  <script src="../js/config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/backend.js" defer></script>
   <script src="js/publish.js" defer></script>
 </head>
-<body class="app-page" data-page="publier">
+<body class="app-page" data-page="publier" data-auth-guard>
   <aside class="app-sidebar" aria-label="Navigation de l'application">
     <a class="sidebar-brand" href="fil.html"><img src="../assets/logo%20officiel%20.jpeg" alt=""><span><strong>M'YAM</strong><small>Publication</small></span></a>
     <a class="sidebar-publish is-active" href="publier.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Publier</a>
@@ -48,8 +51,8 @@
               <span class="required-tag">Obligatoire</span>
             </div>
             <label class="sr-only" for="publish-text">Votre texte culinaire</label>
-            <textarea id="publish-text" name="text" rows="6" placeholder="Partagez une recette, une question ou une astuce étudiant..." aria-describedby="text-hint"></textarea>
-            <small class="sr-only" id="text-hint">Décrivez votre plat, sa préparation ou votre astuce.</small>
+            <textarea id="publish-text" name="text" rows="6" maxlength="3000" placeholder="Partagez une recette, une question ou une astuce étudiant..." aria-describedby="text-hint"></textarea>
+            <small class="sr-only" id="text-hint">Décrivez votre plat, sa préparation ou votre astuce. Votre première phrase sert de titre.</small>
           </section>
 
           <section class="publish-card" aria-labelledby="media-title">
@@ -58,15 +61,17 @@
               <span class="required-tag">Obligatoire</span>
             </div>
             <div class="upload-zone" id="upload-zone">
-              <button type="button" class="upload-empty" id="upload-trigger">
+              <input id="media-input" type="file" accept="image/jpeg,image/png,image/webp,video/mp4" hidden>
+              <button type="button" class="upload-empty" id="upload-trigger" aria-describedby="media-hint">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h2.9l1.6-2.5h8l1.6 2.5h2.9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.3"/><path d="M19 2v5M16.5 4.5h5"/></svg>
                 <strong>Ajouter une photo ou une courte vidéo</strong>
-                <small>Cliquez pour simuler l'ajout d'un plat</small>
+                <small id="media-hint">Depuis votre appareil · JPG, PNG, WebP ou MP4 · 20 Mo max</small>
               </button>
               <div class="upload-preview" id="upload-preview" hidden>
-                <img src="../stitch_m_yam_project_analysis/mobile/7._publier_une_recette_image_1.png" alt="Aperçu du plat ajouté : plantains mûrs et omelette">
-                <span class="upload-caption">diner-plantain-oeufs.jpg · Photo simulée</span>
-                <button type="button" class="upload-remove" id="upload-remove" aria-label="Retirer la photo ajoutée"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                <img id="upload-image" alt="" hidden>
+                <video id="upload-video" controls muted playsinline preload="metadata" hidden></video>
+                <span class="upload-caption" id="upload-caption"></span>
+                <button type="button" class="upload-remove" id="upload-remove" aria-label="Retirer le média ajouté"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               </div>
             </div>
           </section>
@@ -86,20 +91,20 @@
               </label>
               <label class="pub-field pub-field--cost" for="publish-cost">
                 <span>Coût estimé (FCFA)</span>
-                <input id="publish-cost" name="cost" type="text" inputmode="numeric" placeholder="Ex. 1500" autocomplete="off">
+                <input id="publish-cost" name="cost" type="text" inputmode="numeric" maxlength="12" placeholder="Ex. 1500" autocomplete="off">
               </label>
               <label class="pub-field" for="publish-portions">
                 <span>Portions</span>
-                <input id="publish-portions" name="portions" type="text" inputmode="numeric" placeholder="Ex. 2" autocomplete="off">
+                <input id="publish-portions" name="portions" type="text" inputmode="numeric" maxlength="2" placeholder="Ex. 2" autocomplete="off">
               </label>
               <label class="pub-field" for="publish-time">
                 <span>Temps (min)</span>
-                <input id="publish-time" name="time" type="text" inputmode="numeric" placeholder="Ex. 20" autocomplete="off">
+                <input id="publish-time" name="time" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 20" autocomplete="off">
               </label>
             </div>
           </section>
 
-          <button class="publish-submit" type="submit" id="publish-submit">Publier sur M'YAM</button>
+          <button class="publish-submit" type="submit" id="publish-submit">Publier sur M’YAM</button>
         </div>
       </form>
     </div>

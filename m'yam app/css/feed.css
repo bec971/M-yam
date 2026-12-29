@@ -16,8 +16,12 @@
 .post-author small { color:var(--muted-2); font-size:12px; line-height:1.3; }
 .post-head .badge { flex:0 0 auto; }
 .post-media { display:block; overflow:hidden; background:#F3EDE6; }
-.post-media img { display:block; width:100%; aspect-ratio:350/208; object-fit:cover; transition:transform .3s ease; }
+.post-media img,.post-media video { display:block; width:100%; aspect-ratio:350/208; object-fit:cover; }
+.post-media img { transition:transform .3s ease; }
+.post-media video { background:#1c1c1c; }
 .post-media:hover img { transform:scale(1.015); }
+.post-badge-video { position:absolute; right:12px; top:12px; display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px; background:rgba(37,37,37,.78); color:#fff; font-size:11px; font-weight:600; }
+.post-media-wrap { position:relative; display:block; }
 .post-body { padding:16px 16px 14px; }
 .post-title-row { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
 .post-title-row h2 { min-width:0; margin:0; font-family:'Fredoka','Trebuchet MS',sans-serif; font-size:17.5px; font-weight:600; line-height:1.3; letter-spacing:-.1px; }
@@ -44,7 +48,7 @@
   .feed-tab { min-height:40px; }
   .feed-list { gap:18px; }
   .post-head { padding:14px 16px; gap:12px; }
-  .post-media img { aspect-ratio:auto; height:288px; }
+  .post-media img,.post-media video { aspect-ratio:auto; height:288px; }
   .post-body { padding:18px 18px 16px; }
   .post-title-row h2 { font-size:19px; }
   .feed-rail { display:flex; flex-direction:column; gap:18px; }

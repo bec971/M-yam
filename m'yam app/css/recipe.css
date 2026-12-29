@@ -7,7 +7,8 @@
 .recipe-layout { display:flex; flex-direction:column; gap:20px; }
 .recipe-hero-card { order:1; overflow:hidden; border:1px solid var(--outline); border-radius:18px; background:#fff; }
 .recipe-photo { background:#F3EDE6; }
-.recipe-photo img { display:block; width:100%; aspect-ratio:1200/896; object-fit:cover; }
+.recipe-photo img,.recipe-photo video { display:block; width:100%; aspect-ratio:1200/896; object-fit:cover; }
+.recipe-photo video { background:#1c1c1c; }
 .recipe-hero-body { padding:15px 16px 16px; }
 .recipe-kicker { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .recipe-kicker .badge { padding:5px 11px; }
@@ -48,6 +49,9 @@
 .comment-meta strong { font-size:13px; font-weight:600; }
 .comment-meta span { flex:0 0 auto; color:var(--muted-2); font-size:11px; }
 .comment-item p { margin:3px 0 0; color:#555; font-size:13px; line-height:1.5; }
+.comment-empty { margin:0; padding:12px; border-radius:10px; background:var(--cream); color:var(--muted-2); font-size:13px; line-height:1.5; text-align:center; }
+.comment-error { margin:10px 0 0; color:#8F2500; font-size:12.5px; line-height:1.45; }
+.ingredients-empty { margin:0; color:var(--muted-2); font-size:13px; line-height:1.5; }
 .comment-form { display:flex; align-items:center; gap:8px; margin-top:14px; }
 .comment-form input { flex:1; min-width:0; height:42px; padding:0 12px; border:1px solid #D9D7D6; border-radius:10px; background:#fff; font-size:13.5px; }
 .comment-form input::placeholder { color:#777; opacity:1; }
@@ -92,7 +96,7 @@
   .recipe-rail { display:flex; flex-direction:column; gap:16px; min-width:0; }
 
   .recipe-hero-card { order:initial; border-radius:18px; }
-  .recipe-photo img { aspect-ratio:auto; height:384px; }
+  .recipe-photo img,.recipe-photo video { aspect-ratio:auto; height:384px; }
   .recipe-hero-body { padding:22px 24px 24px; }
   .recipe-price { font-size:16px; }
   .recipe-title { margin:10px 0 10px; font-size:26px; line-height:1.2; letter-spacing:-.25px; }

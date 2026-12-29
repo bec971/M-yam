@@ -4,21 +4,22 @@ Site statique multipage en HTML, CSS et JavaScript natifs. Aucun outil de build 
 
 Pages du site : `index.html`, `enquete.html`, `fonctionnalites.html`, `comment-ca-marche.html`, `a-propos.html`, `contact.html` et `confidentialite.html`. Le sélecteur EN/FR est disponible dans la navigation et son choix est conservé entre les pages.
 
-La démo frontend de l’application se trouve dans `m'yam app/`. Elle est construite en HTML, CSS et JavaScript natifs à partir des références desktop et mobile de `stitch_m_yam_project_analysis/` et de `m_yam_design_system.md`. Le bouton **Découvrir** du site ouvre l’écran de démarrage animé (`m'yam app/index.html`), puis mène automatiquement à l’accueil de l’application.
+L’application réelle se trouve dans `m'yam app/`. Elle est construite en HTML, CSS et JavaScript natifs à partir des références desktop et mobile de `stitch_m_yam_project_analysis/` et du design system M'YAM. Le bouton **Découvrir** du site ouvre l’écran de démarrage animé (`m'yam app/index.html`), puis mène automatiquement à l’accueil de l’application.
 
 Écrans disponibles : démarrage, accueil, connexion et création de compte, confidentialité et règles, centres d’intérêt, fil d’actualité, explorer/recherche, détail d’une recette, publier une recette, profil et paramètres. Les parcours sont reliés : compte → règles → centres d’intérêt → fil, navigation entre le fil, l’explorer, les recettes, la publication et le profil, déconnexion vers la connexion.
 
-L’application fonctionne sans backend ni authentification réelle : aucune requête Supabase n’est envoyée depuis ces écrans. Les recettes de démonstration sont définies dans `m'yam app/js/data.js` ; les likes, favoris, centres d’intérêt et préférences sont conservés uniquement dans le `localStorage` du navigateur (`myam:likes`, `myam:saved`, `myam:interests`, `myam:settings`). Les pictogrammes sont réalisés en SVG.
+L’application utilise Supabase pour l’inscription, la connexion, les profils, les recettes, les commentaires, les likes, les favoris et les préférences. `m'yam app/js/backend.js` est le module partagé entre les écrans. Les recettes de démonstration restent visibles en secours dans `m'yam app/js/data.js`; les recettes publiées sont stockées dans la table `public.recipes` et leurs photos/vidéos dans le bucket public `media`. Les fichiers sont sélectionnés depuis l’ordinateur ou le téléphone, avec aperçu, validation du format (JPG, PNG, WebP ou MP4) et limite de 20 Mo. Les pictogrammes sont réalisés en SVG.
 
 ## Ouvrir en local
 
-Ouvre `index.html` dans un navigateur. Les sections et les visuels restent visibles sans JavaScript; le formulaire Supabase nécessite une connexion et une configuration.
+Ouvre `index.html` dans un navigateur. Pour tester les écrans Supabase en local, utilise un serveur HTTP sur `localhost` : `python -m http.server 8080`, puis ouvre `http://localhost:8080/m'yam app/index.html`.
 
-## Configurer le formulaire
+## Configurer Supabase
 
-1. Crée un projet Supabase et exécute `supabase/schema.sql` dans l'éditeur SQL.
-2. Dans `js/config.js`, renseigne `SUPABASE_URL` et la clé publique **publishable** (ou la clé `anon` publique historique). Ne mets jamais une clé `service_role` ou secrète dans le code livré au navigateur.
-3. Les formulaires insèrent uniquement dans `enquete_reponses` ou `messages_contact`. RLS et privilèges SQL interdisent au public la lecture, la modification ou la suppression.
+1. Les paramètres publics sont centralisés dans `js/config.js` : `SUPABASE_URL` et la clé publique **publishable**. Ne mets jamais une clé `service_role` ou secrète dans le code livré au navigateur.
+2. Exécute `supabase/schema.sql` pour les formulaires publics du site.
+3. Les migrations de `supabase/migrations/` créent et sécurisent les profils, recettes, commentaires, likes, favoris, préférences et le bucket Storage `media`.
+4. Les formulaires publics insèrent uniquement dans `enquete_reponses` ou `messages_contact`. Les actions M'YAM utilisent le compte connecté et les politiques RLS Supabase.
 
 ## Renseigner l'équipe et la confidentialité
 

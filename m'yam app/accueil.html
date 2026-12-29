@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/home.css">
+  <script src="../js/config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/backend.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <div class="home-shell">
@@ -19,8 +23,8 @@
       </a>
       <nav class="desktop-nav" aria-label="Navigation principale">
         <a class="nav-explore" href="fil.html">Explorer le fil</a>
-        <a class="nav-login" href="connexion.html">Se connecter</a>
-        <a class="nav-create" href="inscription.html">Créer un compte</a>
+        <a class="nav-login" href="connexion.html" data-auth-link="login">Se connecter</a>
+        <a class="nav-create" href="inscription.html" data-auth-link="create">Créer un compte</a>
       </nav>
       <a class="community-link" href="fil.html">Communauté</a>
     </header>
@@ -44,14 +48,14 @@
           </div>
 
           <div class="mobile-actions">
-            <a class="primary-button" href="inscription.html">Créer un compte</a>
-            <a class="secondary-button" href="connexion.html">Se connecter</a>
-            <a class="visitor-link" href="fil.html">Découvrir en tant que visiteur</a>
+            <a class="primary-button" href="inscription.html" data-auth-link="mobile-primary">Créer un compte</a>
+            <a class="secondary-button" href="connexion.html" data-auth-link="mobile-secondary">Se connecter</a>
+            <a class="visitor-link" href="fil.html" data-auth-link="visitor">Découvrir en tant que visiteur</a>
           </div>
         </div>
 
         <figure class="hero-visual">
-          <img class="hero-food" src="../stitch_m_yam_project_analysis/mobile/1._cran_d_accueil_image_1.png" alt="Ndolé et autres plats camerounais servis à partager">
+          <img class="hero-food" src="assets/images/hero.jpg" alt="Ndolé et autres plats camerounais servis à partager">
           <figcaption class="mobile-image-caption">
             <span class="caption-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7m-3-7v4a3 3 0 0 0 6 0V3m-3 7v11m9-18c-2 2-3 5-3 9h6c0-4-1-7-3-9Zm0 9v9"/></svg>Recettes, astuces & petits budgets</span>
             <span>10 régions</span>
