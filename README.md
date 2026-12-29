@@ -28,6 +28,14 @@ Le lien officiel fourni pour la chaîne est configuré dans `WHATSAPP_CHANNEL_UR
 
 Le logo fourni `assets/logo officiel .jpeg` est utilisé tel quel, sans être redessiné ni déformé. Les fichiers `assets/placeholder-*.svg` sont des illustrations temporaires marquées « Photo à ajouter »; remplace-les par des photos autorisées avant une présentation publique.
 
+## PWA et fonctionnement hors ligne
+
+Le site est installable comme application (PWA) : `manifest.webmanifest` décrit l’application et ses icônes (`assets/icons/`), `offline.html` s’affiche quand une page n’est pas disponible hors ligne, et `sw.js` met en cache les pages, styles, scripts et images du site. `js/pwa.js` enregistre le service worker, propose l’installation (bannière native sur Android/Chrome, instructions sur iOS Safari) et signale les mises à jour. Les formulaires Supabase restent hors du cache et nécessitent une connexion.
+
+- Après une modification du site, change `VERSION` dans `sw.js` pour renouveler le cache.
+- La PWA nécessite HTTPS (ou `localhost` pour tester localement, par exemple avec `python -m http.server`).
+- `vercel.json` force la revalidation de `sw.js` et le type MIME du manifest.
+
 ## Déployer sur Vercel
 
 Importe le dossier ou le dépôt dans Vercel comme projet **Other / Static** (aucun build command, aucun output directory). Vercel servira `index.html` et les dossiers `css/`, `js/`, `assets/` et `supabase/` tels quels. Tu peux aussi glisser le dossier dans un déploiement Vercel compatible statique. Vérifie ensuite les URL Supabase et WhatsApp sur le domaine déployé.

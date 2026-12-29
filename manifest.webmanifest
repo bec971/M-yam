@@ -1,0 +1,77 @@
+{
+  "id": "./",
+  "name": "M'yam — Les saveurs du Cameroun",
+  "short_name": "M'yam",
+  "description": "Le réseau social culinaire camerounais : découvre des recettes, partage les tiennes et cuisine selon tes moyens.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#fff7ef",
+  "background_color": "#fff7ef",
+  "categories": ["food", "social", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Enquête",
+      "short_name": "Enquête",
+      "description": "Répondre à l'enquête M'yam",
+      "url": "./enquete.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Fonctionnalités",
+      "short_name": "Fonctions",
+      "description": "Découvrir les fonctionnalités prévues",
+      "url": "./fonctionnalites.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Écrire à l'équipe M'yam",
+      "url": "./contact.html?source=pwa",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

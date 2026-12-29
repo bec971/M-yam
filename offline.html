@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7ef">
+  <meta name="robots" content="noindex">
+  <title>Hors ligne — M'yam</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="M'yam">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="M'yam">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body class="offline-page">
+  <main class="offline-card">
+    <img class="offline-logo" src="assets/icons/icon-192.png" alt="M'yam" width="72" height="72">
+    <h1>Tu es <span>hors ligne</span></h1>
+    <p>Impossible de joindre le réseau pour le moment. Les pages déjà consultées restent disponibles ; réessaie dès que ta connexion revient.</p>
+    <p class="offline-en" lang="en">You are offline. Pages you already visited are still available.</p>
+    <button class="button offline-retry" type="button" onclick="window.location.reload()">Réessayer</button>
+    <ul class="offline-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="fonctionnalites.html">Fonctionnalités</a></li>
+      <li><a href="comment-ca-marche.html">Comment ça marche</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="enquete.html">Enquête</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="confidentialite.html">Confidentialité</a></li>
+    </ul>
+    <p class="offline-note">M'yam — Les saveurs du Cameroun</p>
+  </main>
+</body>
+</html>
