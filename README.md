@@ -38,6 +38,8 @@ Le logo fourni `assets/logo officiel .jpeg` est utilisé tel quel, sans être re
 
 Le site est installable comme application (PWA) : `manifest.webmanifest` décrit l’application et ses icônes (`assets/icons/`), `offline.html` s’affiche quand une page n’est pas disponible hors ligne, et `sw.js` met en cache les pages, styles, scripts et images du site. `js/pwa.js` enregistre le service worker, propose l’installation (bannière native sur Android/Chrome, instructions sur iOS Safari) et signale les mises à jour. Les formulaires Supabase restent hors du cache et nécessitent une connexion.
 
+Une fois installée sur un téléphone ou un ordinateur, l’application s’ouvre sur l’écran de lancement (`m'yam app/index.html`) puis rejoint l’accueil de l’application. Cet écran de lancement (`index.html`, `css/splash.css`, `js/app.js`) est précaché par `sw.js` pour rester disponible hors ligne.
+
 - Après une modification du site, change `VERSION` dans `sw.js` pour renouveler le cache.
 - La PWA nécessite HTTPS (ou `localhost` pour tester localement, par exemple avec `python -m http.server`).
 - `vercel.json` force la revalidation de `sw.js` et le type MIME du manifest.

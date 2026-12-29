@@ -5,7 +5,7 @@
   "description": "Le réseau social culinaire camerounais : découvre des recettes, partage les tiennes et cuisine selon tes moyens.",
   "lang": "fr",
   "dir": "ltr",
-  "start_url": "./index.html?source=pwa",
+  "start_url": "./m'yam%20app/index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

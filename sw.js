@@ -6,7 +6,7 @@
  *
  * Pense à changer VERSION à chaque modification du site pour renouveler le cache.
  */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const CACHE_PREFIX = 'myam-';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${VERSION}`;
@@ -22,6 +22,9 @@ const CORE_PATHS = [
   './contact.html',
   './confidentialite.html',
   './offline.html',
+  "./m'yam app/index.html",
+  "./m'yam app/css/splash.css",
+  "./m'yam app/js/app.js",
   './manifest.webmanifest',
   './css/style.css',
   './css/pages.css',
